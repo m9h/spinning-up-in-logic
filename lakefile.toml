@@ -1,0 +1,6 @@
+name = "logic-tutorial"
+version = "0.1.0"
+defaultTargets = ["LogicTutorial"]
+
+[[lean_lib]]
+name = "LogicTutorial"
