@@ -4,7 +4,20 @@ This guide collects verified open-access editions, translations, and companion g
 
 ---
 
-## Companion "Grammar Manuals" (Keep Beside the Primary Texts)
+## Companion "Grammar Manuals" & Fedora Toolchain
+
+### Fedora Linux Toolchain (`mhough/scientific` COPR)
+All theorem-proving, SAT/SMT, and first-order ATP tools used in this curriculum and in Avigad's *Logic and Mechanized Reasoning* are packaged as native RPMs for Fedora:
+- **`lean4` (4.35.0):** System `lean`, `lake`, `leanc`, `leanchecker`, and `lake check` (linked with Fedora's `cadical` SAT solver for `bv_decide`).
+- **Pre-built offline Lake libraries:** `lean4-batteries`, `lean4-aesop`, `lean4-plausible`, `lean4-proofwidgets`, `lean4-qq`, `lean4-importgraph`, `lean4-cli`, `lean4-mathlib` (installed under `/usr/share/lean4/packages/`).
+- **Programmatic & ATP/SMT companions:** `lean-repl`, `python3-leanclient`, `vampire` (first-order CASC ATP), `cadical` (CDCL SAT solver), and `z3` / `python3-z3` (SMT solver).
+
+```bash
+sudo dnf copr enable mhough/scientific
+sudo dnf install lean4 lean4-batteries lean4-aesop vampire python3-z3
+```
+
+### Companion Books (Keep Beside the Primary Texts)
 
 1. **Lean 4 & Proof Theory:**
    - **Jeremy Avigad, Leonardo de Moura, Soonho Kong, & Sebastian Ullrich — *Theorem Proving in Lean 4*** (Ch. 1–5):

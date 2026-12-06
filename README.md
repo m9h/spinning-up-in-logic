@@ -80,17 +80,32 @@ At St. John's, you don't learn Greek from Plato alone—you keep a grammar manua
 
 ## Quickstart: Running the Lean 4 Practicum
 
-This repository uses **pure Lean 4 core** (pinned in [`lean-toolchain`](lean-toolchain) to `leanprover/lean4:v4.14.0`) with **zero external dependencies**, so beginners do not need to download Mathlib to get started.
+This repository uses **pure Lean 4 core + `Std`** (targeting **Lean 4.35.0**, with **zero external Lake dependencies**) and deliberately omits a `lean-toolchain` pin so it builds directly against the native Fedora system toolchain without `elan` downloading a separate compiler.
 
-1. Install `elan` (the Lean version manager) following the [Lean 4 Quickstart](https://lean-lang.org/lean4/doc/quickstart.html) and install the **lean4** extension in VS Code.
-2. Clone this repository and build:
+### Fedora Linux (Recommended — `mhough/scientific` COPR)
+
+The complete Lean 4.35.0 stack, pre-built Lake libraries, and automated theorem provers are packaged natively as RPMs in the [`mhough/scientific`](https://copr.fedorainfracloud.org/coprs/mhough/scientific/) COPR repository:
+
+```bash
+sudo dnf copr enable mhough/scientific
+sudo dnf install lean4
+```
+
+*(Note: `lean4` automatically pulls in `cadical` for SAT-backed `bv_decide` proofs and `leangz`, and ships `lean`, `lake`, and `leanchecker`. Optional companion packages for Jeremy Avigad's *Logic and Mechanized Reasoning* and extended Lean exploration: `sudo dnf install lean4-batteries lean4-aesop lean4-mathlib lean-repl python3-leanclient vampire python3-z3`.)*
+
+Then clone, build, and kernel-check:
 
 ```bash
 git clone https://github.com/m9h/spinning-up-in-logic.git
 cd spinning-up-in-logic
 lake build
+lake check
 ```
 
+### macOS / Other Linux (`elan`)
+
+1. Install `elan` following the [Lean 4 Quickstart](https://lean-lang.org/lean4/doc/quickstart.html), set `elan default leanprover/lean4:v4.35.0`, and install the **lean4** extension in VS Code.
+2. Clone and run `lake build`.
 3. Open any file in `LogicTutorial/` in VS Code, place your cursor on a `sorry` exercise, and watch the Lean Infoview show the exact goal state and hypotheses.
 
 ---
