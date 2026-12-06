@@ -65,7 +65,8 @@ The intellectual arc moves in two halves:
 - **[`SYLLABUS.md`](SYLLABUS.md)** — Full 15-week seminar guide: exact reading assignments, historical/philosophical notes, SJC-style opening questions, chalkboard exercises, and Lean 4 mappings.
 - **[`CURRICULUM_PLAN.md`](CURRICULUM_PLAN.md)** — Pedagogical design, critique of the original 15-week arc, pacing adjustments, and rationale for primary-text pairings.
 - **[`RESOURCES.md`](RESOURCES.md)** — Verified open-access links, public-domain translations, companion grammar manuals (van Heijenoort, Avigad's *LAMR* and *Theorem Proving in Lean 4*), and reference texts.
-- **[`LogicTutorial/`](LogicTutorial/)** — Ten self-contained Lean 4 modules (pure Lean 4 core, **no Mathlib required**) with worked examples and `sorry` exercises mapped to each unit.
+- **[`LogicTutorial/`](LogicTutorial/)** — Ten self-contained Lean 4 modules (pure Lean 4 core + `Std`, **no Mathlib required**) with worked examples and `sorry` exercises mapped to each unit.
+- **[`Solutions/`](Solutions/)** — Complete, `sorry`-free reference proofs for every exercise across all 10 units, verified with `leanchecker` on Lean 4.35.0.
 
 ---
 

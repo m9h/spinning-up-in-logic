@@ -9,8 +9,8 @@ Primary text:
 Boole discovered that the algebra of classes obeys `x * x = x` (idempotence),
 forcing all truth/class-selection values onto `{0, 1}` (`false` and `true`).
 In Lean 4, `Bool` is the exact computational realization of Boole's algebra,
-`decide` checks finite Boolean equations by evaluation, and `bv_decide`
-discharges Boolean / bitvector goals via the external CaDiCaL SAT solver
+`decide +revert` checks finite Boolean equations over free variables by evaluation,
+and `bv_decide` discharges Boolean / bitvector goals via the external CaDiCaL SAT solver
 (packaged alongside `lean4` in Fedora's `mhough/scientific` COPR).
 -/
 
@@ -23,7 +23,7 @@ theorem boole_idempotence (x : Bool) : (x && x) = x := by
 
 /-- Worked Example: Boole's Law of Non-Contradiction (`x * (1 - x) = 0`). -/
 theorem boole_non_contradiction (x : Bool) : (x && !x) = false := by
-  decide
+  decide +revert
 
 /-- Worked Example (SAT solver): Bitwise Boolean commutativity via CaDiCaL (`bv_decide`). -/
 theorem bv_and_comm (x y : BitVec 8) : x &&& y = y &&& x := by
