@@ -28,11 +28,11 @@ theorem k_tactic : A → B → A := by
   exact ha
 
 /-- Worked Example 2 (Lambda term style): the exact same proof is the K combinator! -/
-def k_term : A → B → A :=
+theorem k_term : A → B → A :=
   fun ha _hb => ha
 
 /-- Worked Example 3 (Term style for `∧`): `A ∧ B → B ∧ A` is just pair swapping. -/
-def swap_prop_term : A ∧ B → B ∧ A :=
+theorem swap_prop_term : A ∧ B → B ∧ A :=
   fun h => ⟨h.2, h.1⟩
 
 end ProofTermsVsTactics

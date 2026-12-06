@@ -1,0 +1,10 @@
+import Solutions.Unit01_AristotleStoics
+import Solutions.Unit02_Boole
+import Solutions.Unit03_Frege
+import Solutions.Unit04_WittgensteinGentzen
+import Solutions.Unit05_Tarski
+import Solutions.Unit06_Lukasiewicz
+import Solutions.Unit07_BrouwerHeyting
+import Solutions.Unit08_ModalLogic
+import Solutions.Unit09_BelnapPriest
+import Solutions.Unit10_PropositionsAsTypes
