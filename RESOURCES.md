@@ -1,6 +1,6 @@
 # Primary Sources, Open-Access Links & Companion Manuals
 
-This guide collects verified open-access editions, translations, and companion grammar manuals for all 15 weeks of **Spinning Up in Logic**. Where a 20th-century paper remains under copyright, we list the exact bibliographic citation and institutional/archive entry points.
+This guide collects open-access editions where available, translations, and companion grammar manuals for all 15 weeks of **Spinning Up in Logic**. Where a 20th-century paper remains under copyright, we list the exact bibliographic citation and institutional/archive entry points.
 
 ---
 
@@ -97,7 +97,7 @@ sudo dnf install lean4 python3-z3 cadical vampire lean4-batteries lean4-aesop
 - **C.I. Lewis, *A Survey of Symbolic Logic* (1918), Ch. V** (critique of material implication):
   - [Internet Archive — *A Survey of Symbolic Logic*](https://archive.org/details/asurveyofsymboli00lewiuoft)
 - **Saul Kripke, "Semantical Considerations on Modal Logic" (1963)** (*Acta Philosophica Fennica* 16, 83–94):
-  - Widely indexed on university philosophy course pages; reviewed in [Journal of Symbolic Logic (Cambridge Core)](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/saul-a-kripke-semantical-considerations-for-modal-logics-proceedings-of-a-colloquium-on-modal-and-manyvalued-logics-helsinki-2326-august-1962-acta-philosophica-fennica1963-pp-8394/S0022481200093889).
+  - [Paper scan hosted by UNAM](https://www.filosoficas.unam.mx/~morado/Cursos/17Modal/Kripke1963.pdf); reviewed in [Journal of Symbolic Logic (Cambridge Core)](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/saul-a-kripke-semantical-considerations-for-modal-logics-proceedings-of-a-colloquium-on-modal-and-manyvalued-logics-helsinki-2326-august-1962-acta-philosophica-fennica1963-pp-8394/S0022481200093889).
 - **Ruth Barcan Marcus, "Modalities and Intensional Languages" (1961)** (*Synthese* 13(4), 303–322).
 
 ### Unit 09 (Weeks 13–14) — Nuel Belnap & Graham Priest
