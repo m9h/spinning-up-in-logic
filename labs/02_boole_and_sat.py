@@ -76,7 +76,7 @@ def main() -> None:
     print("Premises:")
     print("  (1) Every Johnnie is a Philosopher or a Musician:   ~4 v 1 v 3")
     print("  (2) Every Philosopher is a Mathematician:           ~1 v 2")
-    print("  (3) No Musician is a Philosopher, and if Johnnie is a Musician then Mathematician: ~4 v ~3 v 2")
+    print("  (3) Every Johnnie who is a Musician is a Mathematician: ~4 v ~3 v 2")
     base_clauses = [
         [-4, 1, 3],
         [-1, 2],
