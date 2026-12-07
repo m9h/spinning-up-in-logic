@@ -1,10 +1,3 @@
-import LogicTutorial.Unit01_AristotleStoics
-import LogicTutorial.Unit02_Boole
-import LogicTutorial.Unit03_Frege
-import LogicTutorial.Unit04_WittgensteinGentzen
-import LogicTutorial.Unit05_Tarski
-import LogicTutorial.Unit06_Lukasiewicz
-import LogicTutorial.Unit07_BrouwerHeyting
-import LogicTutorial.Unit08_ModalLogic
-import LogicTutorial.Unit09_BelnapPriest
-import LogicTutorial.Unit10_PropositionsAsTypes
+import LogicTutorial.Lab01_GentzenNaturalDeduction
+import LogicTutorial.Lab02_BrouwerHeytingIntuitionism
+import LogicTutorial.Lab03_CurryHowardProofsAsPrograms

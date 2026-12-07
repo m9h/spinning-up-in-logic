@@ -1,5 +1,5 @@
 /-!
-# Unit 10 (Week 15): Capstone — Proofs Are Programs (Curry-Howard)
+# Core Lean Lab 03 (Week 15): Capstone — Proofs Are Programs (Curry-Howard)
 
 Primary texts:
 - Philip Wadler, "Propositions as Types" (2015)

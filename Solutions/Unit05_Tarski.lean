@@ -1,4 +1,4 @@
-import LogicTutorial.Unit05_Tarski
+import OptionalLean.Unit05_Tarski
 
 /-!
 # Reference Solutions — Unit 05: Syntax vs. Semantics — Alfred Tarski

@@ -1,4 +1,4 @@
-import LogicTutorial.Unit09_BelnapPriest
+import OptionalLean.Unit09_BelnapPriest
 
 /-!
 # Reference Solutions — Unit 09: Paraconsistent Logic & Dialetheism — Belnap & Priest

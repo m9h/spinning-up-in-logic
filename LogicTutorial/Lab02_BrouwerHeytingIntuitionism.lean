@@ -1,5 +1,5 @@
 /-!
-# Unit 07 (Weeks 9–10): Intuitionistic / Constructive Logic — Brouwer & Heyting
+# Core Lean Lab 02 (Weeks 9–10): Intuitionistic / Constructive Logic — Brouwer & Heyting
 
 Primary texts:
 - L.E.J. Brouwer, "Intuitionism and Formalism" (1912/1913)
