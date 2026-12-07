@@ -22,7 +22,7 @@ tags:
 
 # Spinning Up in Logic
 
-**A 15-week "Fifth-Year Johnnie Logic Tutorial" — tracing the 1847–1965 revolution from Aristotelian syllogisms and Stoic indemonstrables to SAT/SMT solvers, non-classical rebellions, and Lean 4**
+**A 15-week "Fifth-Year Johnnie Logic Tutorial" — centered on the 1847–1965 transformation of logic, with ancient foundations and later developments in paraconsistency and proof assistants**
 
 <p align="center">
   <img src="https://img.shields.io/badge/weeks-15-blue" alt="15 weeks"/>

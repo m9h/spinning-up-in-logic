@@ -92,19 +92,19 @@ def main() -> None:
                 aristotelian_only.append(key)
 
     print("=== Unit 01: Exhaustive Check of All 256 Categorical Syllogisms ===\n")
-    print(f"1. Unconditionally valid (Modern & Aristotelian): {len(modern_valid)} moods")
+    print(f"1. Valid with empty terms allowed: {len(modern_valid)} moods")
     for maj, min_, conc, fig in modern_valid:
         name = TRADITIONAL_NAMES.get((maj, min_, conc, fig), "")
         print(f"   {maj}{min_}{conc}-{fig}  ({name})")
 
-    print(f"\n2. Valid ONLY with Existential Import (S, M, P non-empty): {len(aristotelian_only)} moods")
+    print(f"\n2. Additional valid moods when all terms are nonempty (S, M, P non-empty): {len(aristotelian_only)} moods")
     for maj, min_, conc, fig in aristotelian_only:
         name = TRADITIONAL_NAMES.get((maj, min_, conc, fig), "")
         print(f"   {maj}{min_}{conc}-{fig}  ({name})")
 
     print("\nSeminar Takeaway:")
-    print("  Why did 'Darapti' (All M are P; All M are S |- Some S are P) seem self-evident")
-    print("  to Aristotle, yet fail in modern logic? Because in modern logic 'All unicorns")
+    print("  Why did 'Darapti' (All M are P; All M are S |- Some S are P) hold with nonempty terms")
+    print("  yet fail when empty terms are allowed? Because in modern logic 'All unicorns")
     print("  are horses' is vacuously true when M = empty set!")
 
 

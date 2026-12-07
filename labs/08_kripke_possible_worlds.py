@@ -5,8 +5,8 @@ Primary Texts: C.I. Lewis (1918) Ch. V; Ruth Barcan Marcus (1961); Saul Kripke (
 
 Visual companion: Ross Kirsling's Modal Logic Playground -> https://rkirsling.github.io/modallogic/
 
-Here we use Z3 to automatically synthesize minimal Kripke Frame COUNTERMODELS (W, R, V)
-proving that:
+Here we use Z3 to search for Kripke countermodels (W, R, V) of specified sizes.
+The examples illustrate these general results:
   1. Axiom K:  [](P -> Q) -> ([]P -> []Q) holds on ALL Kripke frames.
   2. Axiom T:  []P -> P fails without Reflexivity (and holds with it!).
   3. Axiom 4:  []P -> [][]P fails without Transitivity (and holds with it!).
@@ -44,8 +44,11 @@ def find_kripke_countermodel(
     s.add(build_negated_formula(0, P, Q, Box, Dia))
 
     print(f"\n--- {name} ---")
-    if s.check() == z3.unsat:
-        print("  VALID! Z3 proved no countermodel exists.")
+    result = s.check()
+    if result == z3.unsat:
+        print(f"  No countermodel at frame size {num_worlds}.")
+    elif result == z3.unknown:
+        print(f"  Search inconclusive: {s.reason_unknown()}")
     else:
         m = s.model()
         edges = [
@@ -59,7 +62,7 @@ def find_kripke_countermodel(
             for u in worlds
             if z3.is_true(m.evaluate(P(z3.IntVal(u)), model_completion=True))
         ]
-        print(f"  COUNTERMODEL FOUND on {num_worlds} worlds (at actual world w0):")
+        print(f"  COUNTERMODEL FOUND (frame size {num_worlds}, at w0):")
         print(f"    Accessibility R : {edges if edges else '(no arrows!)'}")
         print(f"    Worlds where P  : {p_true if p_true else '(nowhere!)'}")
 
@@ -84,7 +87,7 @@ def main() -> None:
         Box(lambda v: P(z3.IntVal(v)), w0),
         z3.Not(P(z3.IntVal(w0))),
     )
-    find_kripke_countermodel("Axiom T: □P → P (NO frame condition)", 2, neg_T)
+    find_kripke_countermodel("Axiom T: □P → P (NO frame condition)", 1, neg_T)
     find_kripke_countermodel(
         "Axiom T: □P → P (WITH Reflexivity: ∀w, R(w,w))",
         2,
