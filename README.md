@@ -22,7 +22,7 @@ tags:
 
 # Spinning Up in Logic
 
-**A 15-week "Fifth-Year Johnnie Logic Tutorial" — centered on the 1847–1965 transformation of logic, with ancient foundations and later developments in paraconsistency and proof assistants**
+**A 15-week primary-source logic curriculum — centered on the 1847–1965 transformation of logic, with ancient foundations and later developments in paraconsistency and proof assistants**
 
 <p align="center">
   <img src="https://img.shields.io/badge/weeks-15-blue" alt="15 weeks"/>
@@ -33,7 +33,7 @@ tags:
 
 ---
 
-In the St. John's College Program, logic appears only intermittently: Freshman Language and Seminar touch Aristotle's *Categories* and *Prior Analytics*, and Senior Mathematics brushes up against Lobachevsky, Dedekind, Cantor, and Gödel's 1931 incompleteness theorem. What the Program mostly skips is the explosive 1847–1965 revolution that transformed logic from syllogistic grammar into symbolic calculus, natural deduction, possible-worlds semantics, and computational type theory.
+Classical Great-Books curricula typically treat logic only intermittently: early seminars touch Aristotle's *Categories* and *Prior Analytics*, while later mathematics brushes up against Lobachevsky, Dedekind, Cantor, and Gödel's 1931 incompleteness theorem. What usually gets skipped is the explosive 1847–1965 revolution that transformed logic from syllogistic grammar into symbolic calculus, natural deduction, possible-worlds semantics, and computational type theory.
 
 This repository pairs canonical primary texts with **"the right computational machine for each era"**—using lightweight Python scripts, **CaDiCaL** (SAT), and **Z3** (SMT / finite model synthesis) where truth-tables, quantifiers, Kripke frames, and 4-valued databases shine, and introducing **Lean 4** specifically at the three moments where Lean *is* the philosophy: **Gentzen's Natural Deduction** (Week 6), **Brouwer & Heyting's Intuitionism** (Weeks 9–10), and **Curry-Howard / Proofs as Programs** (Week 15).
 
@@ -61,7 +61,7 @@ This repository pairs canonical primary texts with **"the right computational ma
 
 ## Repository Guide
 
-- **[`SYLLABUS.md`](SYLLABUS.md)** — Full 15-week seminar guide: exact reading assignments, historical/philosophical notes, SJC-style opening questions, chalkboard exercises, and weekly computational labs.
+- **[`SYLLABUS.md`](SYLLABUS.md)** — Full 15-week seminar guide: exact reading assignments, historical/philosophical notes, seminar opening questions, chalkboard exercises, and weekly computational labs.
 - **[`CURRICULUM_PLAN.md`](CURRICULUM_PLAN.md)** — Critique of the 15-week arc, pacing refinements, and why we match each era to its most natural computational tool rather than forcing Lean onto every week.
 - **[`RESOURCES.md`](RESOURCES.md)** — Verified open-access links, companion grammar manuals (van Heijenoort, Avigad's *LAMR* and *Theorem Proving in Lean 4*), and browser playgrounds.
 - **[`labs/`](labs/)** — Eight self-contained Python / CaDiCaL / Z3 scripts covering Aristotle, Boole/SAT, Frege, Wittgenstein, Tarski, Łukasiewicz, Kripke frames, and Belnap's 4-valued database.

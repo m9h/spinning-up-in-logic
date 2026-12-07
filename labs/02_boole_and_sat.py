@@ -72,27 +72,27 @@ def main() -> None:
     verify_boole_laws()
 
     print("=== Part 2: Boole-Style Class Elimination via Modern SAT (CaDiCaL) ===")
-    print("Variables: 1 = Philosopher, 2 = Mathematician, 3 = Musician, 4 = Johnnie")
+    print("Variables: 1 = Philosopher, 2 = Mathematician, 3 = Musician, 4 = Logician")
     print("Premises:")
-    print("  (1) Every Johnnie is a Philosopher or a Musician:   ~4 v 1 v 3")
-    print("  (2) Every Philosopher is a Mathematician:           ~1 v 2")
-    print("  (3) Every Johnnie who is a Musician is a Mathematician: ~4 v ~3 v 2")
+    print("  (1) Every Logician is a Philosopher or a Musician:      ~4 v 1 v 3")
+    print("  (2) Every Philosopher is a Mathematician:               ~1 v 2")
+    print("  (3) Every Logician who is a Musician is a Mathematician: ~4 v ~3 v 2")
     base_clauses = [
         [-4, 1, 3],
         [-1, 2],
         [-4, -3, 2],
     ]
 
-    # Query: Can someone be a Johnnie (4) and NOT a Mathematician (-2)?
+    # Query: Can someone be a Logician (4) and NOT a Mathematician (-2)?
     refutation_clauses = base_clauses + [[4], [-2]]
     engine, model = solve_cnf(4, refutation_clauses)
-    print(f"\nTesting counterexample (Johnnie & ~Mathematician) -> {engine}")
+    print(f"\nTesting counterexample (Logician & ~Mathematician) -> {engine}")
     if model is None:
-        print("  UNSAT! Therefore 'Every Johnnie is a Mathematician' follows necessarily.")
+        print("  UNSAT! Therefore 'Every Logician is a Mathematician' follows necessarily.")
 
-    # Satisfiable witness for premises + Johnnie
+    # Satisfiable witness for premises + Logician
     engine2, witness = solve_cnf(4, base_clauses + [[4]])
-    print(f"\nFinding a satisfying assignment with Johnnie=True -> {engine2}")
+    print(f"\nFinding a satisfying assignment with Logician=True -> {engine2}")
     print(f"  Model: {witness}")
 
 

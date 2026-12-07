@@ -1,12 +1,12 @@
 # Full 15-Week Syllabus: Reading Notes, Seminar Questions & Practicum
 
-Each week is structured as a **90-minute SJC-style seminar** (primary text + chalkboard) followed by a **60-minute computational practicum** using the tool best suited to that era's logical machinery—building from Python finite-set & SAT/SMT solvers (`cadical`, `z3`) in Weeks 1–5 up to a focused **3-lab Core Lean 4 arc** in Weeks 6, 9–10, and 15.
+Each week is structured as a **90-minute primary-source seminar** (primary text + chalkboard) followed by a **60-minute computational practicum** using the tool best suited to that era's logical machinery—building from Python finite-set & SAT/SMT solvers (`cadical`, `z3`) in Weeks 1–5 up to a focused **3-lab Core Lean 4 arc** in Weeks 6, 9–10, and 15.
 
 ---
 
 ## Part I: The Birth of Classical Symbolic Logic (Weeks 1–7)
 
-### Week 1 (Unit 01): The Bridge from SJC — Aristotle & The Stoics
+### Week 1 (Unit 01): Ancient Foundations — Aristotle & The Stoics
 - **Primary Texts:**
   - Aristotle, *Prior Analytics*, Book I, Ch. 1–2 & 4–6 (save Ch. 3 on modal syllogisms for Week 11).
   - Sextus Empiricus, *Outlines of Pyrrhonism*, Book II, §§134–167 (Chrysippus's five indemonstrables).
@@ -119,7 +119,7 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
 - **Companion Manual:** *Theorem Proving in Lean 4*, Ch. 3 & 5 (constructive `Prop` vs. `Classical`).
 - **Reading Notes:**
   - Brouwer argues that mathematics is a *mental construction*, not a game of marks on paper. Saying "there exists an $x$ with property $P$" is meaningless unless you can *construct* $x$.
-  - Therefore, **Excluded Middle** ($P \lor \neg P$) and **Double Negation Elimination** ($\neg\neg P \to P$) are rejected as general laws. Heyting's 1956 *Disputation* is a literal dialogue between *Class*, *Int*, *Form*, *Letter*, *Prag*, and *Sign*—ideal for a Johnnie seminar.
+  - Therefore, **Excluded Middle** ($P \lor \neg P$) and **Double Negation Elimination** ($\neg\neg P \to P$) are rejected as general laws. Heyting's 1956 *Disputation* is a literal dialogue between *Class*, *Int*, *Form*, *Letter*, *Prag*, and *Sign*—ideal for a primary-source seminar.
   - **The Lean 4 Click:** Lean's core logic *is* intuitionistic! You never get `P ∨ ¬P` or `¬¬P → P` unless you explicitly import `Classical.em` or `Classical.byContradiction`.
 - **Seminar Questions:**
   1. Is intuitionism a restriction on *logic*, or a claim about what mathematical *objects* are?

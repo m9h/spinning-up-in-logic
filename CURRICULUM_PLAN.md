@@ -1,6 +1,6 @@
 # Curriculum Plan: Critique, Pacing & Pedagogical Refinements
 
-The 15-week "Fifth-Year Johnnie Logic Tutorial" arc is unusually cohesive because it treats logic neither as dry symbol-pushing nor as disembodied philosophy, but as a **2,300-year conversation** in which each formal system is invented to solve a specific philosophical problem—and each non-classical logic is a targeted rebellion against a specific classical rule.
+This 15-week primary-source logic curriculum is unusually cohesive because it treats logic neither as dry symbol-pushing nor as disembodied philosophy, but as a **2,300-year conversation** in which each formal system is invented to solve a specific philosophical problem—and each non-classical logic is a targeted rebellion against a specific classical rule.
 
 This document records a structural critique of the original outline, concrete pacing refinements, and the design principles behind the Lean 4 companion modules.
 
