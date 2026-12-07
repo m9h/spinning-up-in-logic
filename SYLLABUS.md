@@ -1,6 +1,6 @@
 # Full 15-Week Syllabus: Reading Notes, Seminar Questions & Practicum
 
-Each week is structured as a **90-minute SJC-style seminar** (primary text + chalkboard) followed by a **60-minute Lean 4 practicum** (translating the week's core logical move into machine-checked proofs in `LogicTutorial/`).
+Each week is structured as a **90-minute SJC-style seminar** (primary text + chalkboard) followed by a **60-minute computational practicum** using the tool best suited to that era's logical machinery—building from Python finite-set & SAT/SMT solvers (`cadical`, `z3`) in Weeks 1–5 up to a focused **3-lab Core Lean 4 arc** in Weeks 6, 9–10, and 15.
 
 ---
 
@@ -18,9 +18,9 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
   1. Can every Stoic indemonstrable be translated into an Aristotelian syllogism, or vice versa? Where does each system run out of expressive power?
   2. Why does Sextus Empiricus (a Skeptic!) preserve Stoic logic so carefully—and what is his objection to *valid* vs. *sound* ("true") arguments?
   3. In what sense is a "perfect" syllogism self-evident, and why do we need *reduction* of imperfect syllogisms at all?
-- **Chalkboard & Lean 4 Practicum ([`Unit01_AristotleStoics.lean`](LogicTutorial/Unit01_AristotleStoics.lean)):**
-  - Encode *Barbara*, *Celarent*, *Darii*, and *Ferio* as quantified implications over a domain `α : Type` (`∀ x, B x → C x`).
-  - Prove all five Stoic indemonstrables in Lean's propositional fragment (`intro`, `apply`, `cases`, `exact`).
+- **Chalkboard & Computational Practicum ([`labs/01_aristotle_syllogisms.py`](labs/01_aristotle_syllogisms.py)):**
+  - Run `python3 labs/01_aristotle_syllogisms.py` to test all 256 categorical moods (`AAA-1` through `OOO-4`) and compare the **15 unconditionally valid moods** against the **9 existential-import moods** (*Barbari*, *Darapti*, *Celaront*) that require non-empty Aristotelian terms.
+  - *Optional Lean bonus:* [`OptionalLean/Unit01_AristotleStoics.lean`](OptionalLean/Unit01_AristotleStoics.lean).
 
 ---
 
@@ -34,8 +34,9 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
   1. What does Boole mean by calling logic "the mathematics of the human intellect" rather than the science of being?
   2. Why does $x^2 = x$ force the algebra of thought to collapse onto $\{0, 1\}$?
   3. Boole uses *exclusive* or ($x + y$ only when $xy = 0$). What breaks in his algebra if we use *inclusive* or?
-- **Chalkboard & Lean 4 Practicum ([`Unit02_Boole.lean`](LogicTutorial/Unit02_Boole.lean)):**
-  - Work with Lean's `Bool` type (`true` / `false`), boolean algebra laws (`&&`, `||`, `!`), idempotence, and De Morgan's laws via `decide` and case analysis (`cases x`).
+- **Chalkboard & Computational Practicum ([`labs/02_boole_and_sat.py`](labs/02_boole_and_sat.py)):**
+  - Run `python3 labs/02_boole_and_sat.py` to see Boole's idempotence equation ($x^2 = x$) force values onto $\{0, 1\}$, then compile a Boole-style class elimination puzzle into DIMACS CNF and solve it with the **CaDiCaL** CDCL SAT solver.
+  - *Optional Lean bonus:* [`OptionalLean/Unit02_Boole.lean`](OptionalLean/Unit02_Boole.lean) (includes Lean 4.35 `bv_decide` + CaDiCaL).
 
 ---
 
@@ -51,9 +52,10 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
   1. Why did Frege invent a two-dimensional notation instead of using linear strings, and what did he think ordinary language hides?
   2. How does Frege's distinction between *judgeable content* (`— A`) and *judgment* (`⊢ A`) anticipate the modern distinction between a formula and an asserted theorem?
   3. If the *Bedeutung* of a sentence is just the True or the False, why don't all true sentences mean the same thing?
-- **Chalkboard & Lean 4 Practicum ([`Unit03_Frege.lean`](LogicTutorial/Unit03_Frege.lean)):**
-  - Week 3 chalkboard: draw 3 propositions in Frege's 2D tree notation, then translate them into $\forall / \exists$ and Lean.
-  - Prove quantifier-swap asymmetries (`(∃ y, ∀ x, R x y) → (∀ x, ∃ y, R x y)`, and why the converse fails), De Morgan for quantifiers, and Leibniz's law of equality (`subst`, `rw`).
+- **Chalkboard & Computational Practicum ([`labs/03_frege_quantifiers_z3.py`](labs/03_frege_quantifiers_z3.py)):**
+  - Week 3 chalkboard: draw 3 propositions in Frege's 2D tree notation, then translate them into modern $\forall / \exists$ formulas.
+  - Run `python3 labs/03_frege_quantifiers_z3.py` using **Z3** (and optional **Vampire** TPTP) to test quantifier-order asymmetries (`∃y ∀x` vs. `∀x ∃y`), refute Russell's Barber, and contrast extensional vs. oblique substitution in *Sense and Reference*.
+  - *Optional Lean bonus:* [`OptionalLean/Unit03_Frege.lean`](OptionalLean/Unit03_Frege.lean).
 
 ---
 
@@ -69,9 +71,9 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
   1. If tautologies "say nothing" (*Tractatus* 4.461), in what sense is logic informative at all?
   2. Why does Gentzen say the Introduction rules *define* the meaning of the logical constants, while the Elimination rules are consequences of them?
   3. Look at Gentzen's two systems: `NJ` (intuitionistic) and `NK` (classical). What *single* rule separates them?
-- **Chalkboard & Lean 4 Practicum ([`Unit04_WittgensteinGentzen.lean`](LogicTutorial/Unit04_WittgensteinGentzen.lean)):**
-  - Build a complete correspondence table between Gentzen's `NJ` rules ($\land I, \land E, \lor I, \lor E, \to I, \to E, \bot E$) and Lean 4 tactics (`constructor`, `cases`, `Or.inl`, `intro`, `apply`, `exfalso`).
-  - Prove classical equivalences (contraposition, Peirce's Law) using `Classical.byContradiction`.
+- **Chalkboard & Computational Practicum:**
+  - **Week 5 (Wittgenstein — [`labs/04a_wittgenstein_truth_tables.py`](labs/04a_wittgenstein_truth_tables.py)):** Generate *Tractatus* truth tables, logical probabilities (5.15), and `N(...)` definitions (5.502)—and watch the $2^n$ row count explode at $n = 100$.
+  - **Week 6 (Gentzen — INTRO TO LEAN 4, [`LogicTutorial/Lab01_GentzenNaturalDeduction.lean`](LogicTutorial/Lab01_GentzenNaturalDeduction.lean)):** Spend 10 minutes wiring visual Gentzen proof blocks in [The Incredible Proof Machine](https://incredible.pm/), then open **Core Lean Lab 01** (locally or at [live.lean-lang.org](https://live.lean-lang.org/)) to map Gentzen's Intro/Elim rules directly onto `intro`, `apply`, `constructor`, `cases`, `exfalso`, and `Classical.byContradiction`.
 
 ---
 
@@ -85,8 +87,9 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
   1. Why does Tarski insist that "true" cannot be defined inside a *semantically closed* language like English without generating the Liar Paradox?
   2. Is Tarski's Convention T a *philosophical theory* of truth (correspondence, coherence, deflationism), or is it neutral among them?
   3. What is the difference between a sentence being *provable* ($\vdash \varphi$) and being *true in a model* ($\mathcal{M} \models \varphi$)?
-- **Chalkboard & Lean 4 Practicum ([`Unit05_Tarski.lean`](LogicTutorial/Unit05_Tarski.lean)):**
-  - Define a tiny propositional language (`inductive Form`), a Tarskian valuation (`eval : (Nat → Bool) → Form → Bool`), a tiny Gentzen/Hilbert proof relation (`Prov : Form → Prop`), and prove **Soundness**: if `Prov φ`, then `∀ v, eval v φ = true`.
+- **Chalkboard & Computational Practicum ([`labs/05_tarski_models_z3.py`](labs/05_tarski_models_z3.py)):**
+  - Run `python3 labs/05_tarski_models_z3.py` to use **Z3** as a finite Tarskian model/countermodel synthesizer—automatically constructing a 3-element non-commutative monoid Cayley table $\mathcal{M}$ that proves commutativity is unprovable from the monoid axioms.
+  - *Optional Lean bonus:* [`OptionalLean/Unit05_Tarski.lean`](OptionalLean/Unit05_Tarski.lean) (proving Soundness $\vdash \varphi \implies \models \varphi$).
 
 ---
 
@@ -103,8 +106,9 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
   1. Does Aristotle himself reject Bivalence in *De Interpretatione* 9, or does he distinguish between $\Box(P \lor \neg P)$ and $\Box P \lor \Box \neg P$?
   2. In Łukasiewicz's $\mathbf{Ł}_3$, why is $\frac{1}{2} \to \frac{1}{2}$ equal to $T$ ($1$), while $\frac{1}{2} \lor \neg \frac{1}{2}$ is only $\frac{1}{2}$?
   3. Does a third truth value actually rescue human freedom, or does it just push determinism up to "it is determined that $P$ has value $\frac{1}{2}$"?
-- **Chalkboard & Lean 4 Practicum ([`Unit06_Lukasiewicz.lean`](LogicTutorial/Unit06_Lukasiewicz.lean)):**
-  - Define `inductive L3 | T | U | F` in Lean 4, implement Łukasiewicz's connectives, and **prove** that Excluded Middle (`p ∨ ¬p`) fails at `U` while self-implication (`p → p`) still holds for all `p : L3`.
+- **Chalkboard & Computational Practicum ([`labs/06_lukasiewicz_three_valued.py`](labs/06_lukasiewicz_three_valued.py)):**
+  - Run `python3 labs/06_lukasiewicz_three_valued.py` to compare the $\{1, \frac{1}{2}, 0\}$ matrices of **Łukasiewicz $\mathbf{Ł}_3$** and **Kleene $\mathbf{K}_3$**, watching $P \lor \neg P$ drop to $\frac{1}{2}$ on tomorrow's sea-battle while $P \to_{\mathbf{Ł}} P$ stays $1$.
+  - *Optional Lean bonus:* [`OptionalLean/Unit06_Lukasiewicz.lean`](OptionalLean/Unit06_Lukasiewicz.lean).
 
 ---
 
@@ -121,9 +125,8 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
   1. Is intuitionism a restriction on *logic*, or a claim about what mathematical *objects* are?
   2. Why can an intuitionist still prove $\neg\neg(P \lor \neg P)$ even though they refuse to assert $P \lor \neg P$?
   3. In Heyting's *Disputation*, who gets the better of the argument between *Class* and *Int*?
-- **Chalkboard & Lean 4 Practicum ([`Unit07_BrouwerHeyting.lean`](LogicTutorial/Unit07_BrouwerHeyting.lean)):**
-  - Prove the intuitionistically valid half of De Morgan's laws, $\neg\neg(P \lor \neg P)$, and triple-negation collapse ($\neg\neg\neg P \to \neg P$) **without** `Classical`.
-  - Prove that `DNE` ($\forall P, \neg\neg P \to P$) and `LEM` ($\forall P, P \lor \neg P$) are constructively equivalent.
+- **Chalkboard & Core Lean 4 Practicum ([`LogicTutorial/Lab02_BrouwerHeytingIntuitionism.lean`](LogicTutorial/Lab02_BrouwerHeytingIntuitionism.lean)):**
+  - **Core Lean Lab 02:** Experience why Lean's core kernel *is* constructive logic! Prove the intuitionistically valid De Morgan laws, $\neg\neg(P \lor \neg P)$, and triple-negation collapse ($\neg\neg\neg P \to \neg P$) **without** `Classical`, then prove constructively that `LEM` ($\forall A, A \lor \neg A$) and `DNE` ($\forall A, \neg\neg A \to A$) are equivalent.
 
 ---
 
@@ -138,12 +141,9 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
   1. Are Kripke's "possible worlds" real universes, useful mathematical fictions, or ways this world *could have been*?
   2. Why does the axiom $\Box P \to P$ ($\mathbf{T}$) correspond to $R$ being reflexive, while $\Box P \to \Box\Box P$ ($\mathbf{4}$) corresponds to $R$ being transitive?
   3. What metaphysical assumptions are hidden inside the Barcan Formula ($\forall x \Box Fx \to \Box \forall x Fx$)?
-- **Chalkboard & Lean 4 Practicum ([`Unit08_ModalLogic.lean`](LogicTutorial/Unit08_ModalLogic.lean)):**
-  - Define a `KripkeFrame` structure (`World : Type`, `R : World → World → Prop`), define `Box` and `Dia`, and **prove** the modal correspondence theorems:
-    - Always: `Box (P → Q) → Box P → Box Q` (Axiom **K**)
-    - If `R` is reflexive: `Box P → P` (Axiom **T**)
-    - If `R` is transitive: `Box P → Box (Box P)` (Axiom **4**)
-    - If `R` is symmetric: `P → Box (Dia P)` (Axiom **B**)
+- **Chalkboard & Computational Practicum ([`labs/08_kripke_possible_worlds.py`](labs/08_kripke_possible_worlds.py)):**
+  - Run `python3 labs/08_kripke_possible_worlds.py` to have **Z3** synthesize minimal 2- and 3-world Kripke countermodels whenever $R$ lacks reflexivity (**T**), transitivity (**4**), or symmetry (**B**)—then draw those exact countermodels interactively in [Ross Kirsling's Modal Logic Playground](https://rkirsling.github.io/modallogic/).
+  - *Optional Lean bonus:* [`OptionalLean/Unit08_ModalLogic.lean`](OptionalLean/Unit08_ModalLogic.lean) (including the constant-domain Barcan Formula).
 
 ---
 
@@ -159,8 +159,9 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
   1. Belnap's `Both` is *epistemic* ("the database was told both $T$ and $F$"); Priest's `Both` is *ontological* ("some contradictions are actually true"). Can we keep the math while rejecting Priest's metaphysics?
   2. If we drop Explosion ($P \land \neg P \vdash Q$), why do we also lose Disjunctive Syllogism ($P \lor Q, \neg P \vdash Q$)? Can we live without Disjunctive Syllogism?
   3. Does Priest's **LP** actually solve the Liar Paradox, or does it just generate a "Revenge Liar" ("This sentence is *only* false")?
-- **Chalkboard & Lean 4 Practicum ([`Unit09_BelnapPriest.lean`](LogicTutorial/Unit09_BelnapPriest.lean)):**
-  - Define Belnap's 4-valued `FDE` (`None | True | False | Both`) and Priest's 3-valued `LP` (`T | B | F`), implement negation/conjunction/disjunction, and **prove by counterexample** that Explosion fails in both `FDE` and `LP`, while Excluded Middle still holds in `LP`!
+- **Chalkboard & Computational Practicum ([`labs/09_belnap_paraconsistent_db.py`](labs/09_belnap_paraconsistent_db.py)):**
+  - Run `python3 labs/09_belnap_paraconsistent_db.py` to simulate Belnap's 1977 contradictory sensor database (`None`, `T`, `F`, `Both`), watching a classical engine suffer total Explosion while Belnap's $\mathbf{FDE}$ quarantines the contradiction—and showing why Disjunctive Syllogism fails on `Both`.
+  - *Optional Lean bonus:* [`OptionalLean/Unit09_BelnapPriest.lean`](OptionalLean/Unit09_BelnapPriest.lean) (comparing Belnap $\mathbf{FDE}$ and Priest $\mathbf{LP}$).
 
 ---
 
@@ -179,5 +180,5 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
   1. Wadler calls Curry-Howard a *discovery*, not an *invention* (like a universal law of nature). Do you buy that?
   2. If proofs are programs, what *program* corresponds to `Classical.em` (Excluded Middle) or `byContradiction`?
   3. Looking back over 15 weeks: did formalizing philosophy in Lean 4 clarify the philosophical arguments, or did it leave something essential behind?
-- **Chalkboard & Lean 4 Practicum ([`Unit10_PropositionsAsTypes.lean`](LogicTutorial/Unit10_PropositionsAsTypes.lean)):**
-  - Write side-by-side **tactic proofs** (`intro`, `apply`, `constructor`, `cases`) and **raw lambda-calculus proof terms** (`fun x => ...`, `Prod.mk`, `Sum.inl`)—and use `#print` in Lean 4 to see that tactics literally compile down to lambda terms!
+- **Chalkboard & Core Lean 4 Practicum ([`LogicTutorial/Lab03_CurryHowardProofsAsPrograms.lean`](LogicTutorial/Lab03_CurryHowardProofsAsPrograms.lean)):**
+  - **Core Lean Lab 03:** Write side-by-side **tactic proofs** (`intro`, `apply`, `constructor`, `cases`) and **raw lambda-calculus programs** (`fun x => ...`, `Prod`, `Sum`, `Empty.elim`)—closing the 2,300-year circle from Aristotle to Curry-Howard.

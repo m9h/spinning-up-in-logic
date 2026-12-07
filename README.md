@@ -9,6 +9,9 @@ tags:
   - logic
   - philosophy-of-logic
   - lean4
+  - sat-solvers
+  - smt
+  - z3
   - type-theory
   - natural-deduction
   - modal-logic
@@ -19,12 +22,12 @@ tags:
 
 # Spinning Up in Logic
 
-**A 15-week "Fifth-Year Johnnie Logic Tutorial" — tracing the 1847–1965 revolution from Aristotelian syllogisms and Stoic indemonstrables to natural deduction, non-classical rebellions, and Lean 4**
+**A 15-week "Fifth-Year Johnnie Logic Tutorial" — tracing the 1847–1965 revolution from Aristotelian syllogisms and Stoic indemonstrables to SAT/SMT solvers, non-classical rebellions, and Lean 4**
 
 <p align="center">
   <img src="https://img.shields.io/badge/weeks-15-blue" alt="15 weeks"/>
-  <img src="https://img.shields.io/badge/units-10-blue" alt="10 units"/>
-  <img src="https://img.shields.io/badge/Lean_4-pure_core-green" alt="Lean 4 pure core"/>
+  <img src="https://img.shields.io/badge/era_labs-Python_%7C_CaDiCaL_%7C_Z3-purple" alt="Python | CaDiCaL | Z3"/>
+  <img src="https://img.shields.io/badge/core_Lean_4_labs-3-green" alt="3 Core Lean 4 Labs"/>
   <img src="https://img.shields.io/badge/license-Apache_2.0-orange" alt="License"/>
 </p>
 
@@ -32,85 +35,76 @@ tags:
 
 In the St. John's College Program, logic appears only intermittently: Freshman Language and Seminar touch Aristotle's *Categories* and *Prior Analytics*, and Senior Mathematics brushes up against Lobachevsky, Dedekind, Cantor, and Gödel's 1931 incompleteness theorem. What the Program mostly skips is the explosive 1847–1965 revolution that transformed logic from syllogistic grammar into symbolic calculus, natural deduction, possible-worlds semantics, and computational type theory.
 
-This repository is a complete 15-week reading-group curriculum and zero-dependency **Lean 4** practicum designed for seminar-style learners—readers comfortable with primary philosophical texts who want to write actual machine-checked proofs without drowning in archaic 19th-century notation.
-
-The intellectual arc moves in two halves:
-
-1. **Part I — The Birth of Classical Symbolic Logic (Weeks 1–7):** From Aristotle's term logic and Chrysippus's propositional indemonstrables, through Boole's algebra ($x^2 = x$), Frege's quantifier-and-function revolution, Wittgenstein's truth tables, and Gentzen's natural deduction, to Tarski's separation of syntactic proof ($\vdash$) from semantic truth ($\models$).
-2. **Part II — Breaking the Classical Rules (Weeks 8–15):** Once classical natural deduction and Tarskian semantics are on the chalkboard, non-classical logic stops looking like an arbitrary zoo of symbols and becomes a series of targeted philosophical rebellions—each dropping or extending one specific classical assumption—culminating in the Curry-Howard isomorphism where proofs *are* programs.
+This repository pairs canonical primary texts with **"the right computational machine for each era"**—using lightweight Python scripts, **CaDiCaL** (SAT), and **Z3** (SMT / finite model synthesis) where truth-tables, quantifiers, Kripke frames, and 4-valued databases shine, and introducing **Lean 4** specifically at the three moments where Lean *is* the philosophy: **Gentzen's Natural Deduction** (Week 6), **Brouwer & Heyting's Intuitionism** (Weeks 9–10), and **Curry-Howard / Proofs as Programs** (Week 15).
 
 ---
 
 ## Curriculum Overview
 
-| Unit | Weeks | Topic | Primary Texts | Lean 4 Module |
+| Unit | Weeks | Topic | Primary Texts | Computational Practicum |
 | :--- | :--- | :--- | :--- | :--- |
 | **Part I** | **1–7** | **Classical Symbolic Logic** | | |
-| 01 | 1 | Aristotle & The Stoics | Aristotle, *Prior Analytics* I.1–7; Sextus Empiricus, *Outlines of Pyrrhonism* II.134–167 | [`Unit01_AristotleStoics.lean`](LogicTutorial/Unit01_AristotleStoics.lean) |
-| 02 | 2 | Algebraizing Thought | George Boole, *The Laws of Thought* (1854), Ch. I–III | [`Unit02_Boole.lean`](LogicTutorial/Unit02_Boole.lean) |
-| 03 | 3–4 | Quantifiers & Function-Argument | Gottlob Frege, *Begriffsschrift* (1879), Preface & Part I; "On Sense and Reference" (1892) | [`Unit03_Frege.lean`](LogicTutorial/Unit03_Frege.lean) |
-| 04 | 5–6 | Truth Tables & Natural Deduction | Wittgenstein, *Tractatus* (1921), 4.2–5.15; Gentzen, "Investigations into Logical Deduction" (1934), §§I–II | [`Unit04_WittgensteinGentzen.lean`](LogicTutorial/Unit04_WittgensteinGentzen.lean) |
-| 05 | 7 | Syntax vs. Semantics | Alfred Tarski, "The Semantic Conception of Truth" (1944) | [`Unit05_Tarski.lean`](LogicTutorial/Unit05_Tarski.lean) |
+| 01 | 1 | Aristotle & The Stoics | Aristotle, *Prior Analytics* I.1–6; Sextus Empiricus, *Outlines* II.134–167 | **Python Syllogism Explorer:** [`labs/01_aristotle_syllogisms.py`](labs/01_aristotle_syllogisms.py) |
+| 02 | 2 | Algebraizing Thought | George Boole, *The Laws of Thought* (1854), Ch. I–III | **Boole $\to$ CaDiCaL SAT:** [`labs/02_boole_and_sat.py`](labs/02_boole_and_sat.py) |
+| 03 | 3–4 | Quantifiers & Function-Argument | Gottlob Frege, *Begriffsschrift* (1879); "On Sense and Reference" (1892) | **Z3 Quantifiers (+ Vampire TPTP):** [`labs/03_frege_quantifiers_z3.py`](labs/03_frege_quantifiers_z3.py) |
+| 04a | 5 | Truth Tables & Tautology | Wittgenstein, *Tractatus* (1921), Props 4.2–5.15 | **Truth Tables & `N`-Operator:** [`labs/04a_wittgenstein_truth_tables.py`](labs/04a_wittgenstein_truth_tables.py) |
+| 04b | 6 | Natural Deduction | Gerhard Gentzen, "Investigations into Logical Deduction" (1934), §§I–II | **Core Lean Lab 1 (Intro to Lean 4):** [`Lab01_GentzenNaturalDeduction.lean`](LogicTutorial/Lab01_GentzenNaturalDeduction.lean) + [Incredible Proof Machine](https://incredible.pm/) |
+| 05 | 7 | Syntax vs. Semantics | Alfred Tarski, "The Semantic Conception of Truth" (1944) | **Z3 Tarskian Countermodel Finder:** [`labs/05_tarski_models_z3.py`](labs/05_tarski_models_z3.py) |
 | **Part II** | **8–15** | **Breaking the Classical Rules** | | |
-| 06 | 8 | Many-Valued Logic & Future Contingents | Aristotle, *De Interpretatione* Ch. 9; Jan Łukasiewicz, "On Three-Valued Logic" (1920) & "On Determinism" | [`Unit06_Lukasiewicz.lean`](LogicTutorial/Unit06_Lukasiewicz.lean) |
-| 07 | 9–10 | Intuitionistic / Constructive Logic | L.E.J. Brouwer, "Intuitionism and Formalism" (1912); Arend Heyting, *Intuitionism: An Introduction* (1956) | [`Unit07_BrouwerHeyting.lean`](LogicTutorial/Unit07_BrouwerHeyting.lean) |
-| 08 | 11–12 | Modal Logic & Possible Worlds | C.I. Lewis, *Survey* (1918) Ch. V; Ruth Barcan Marcus (1961); Saul Kripke, "Semantical Considerations" (1963) | [`Unit08_ModalLogic.lean`](LogicTutorial/Unit08_ModalLogic.lean) |
-| 09 | 13–14 | Paraconsistent Logic & Dialetheism | Nuel Belnap, "How a Computer Should Think" / "A Useful Four-Valued Logic" (1977); Graham Priest, "The Logic of Paradox" (1979) | [`Unit09_BelnapPriest.lean`](LogicTutorial/Unit09_BelnapPriest.lean) |
-| 10 | 15 | Capstone: Proofs Are Programs | Philip Wadler, "Propositions as Types" (2015); Per Martin-Löf, Siena Lectures (1983) | [`Unit10_PropositionsAsTypes.lean`](LogicTutorial/Unit10_PropositionsAsTypes.lean) |
+| 06 | 8 | Many-Valued Logic & Sea-Battle | Aristotle, *De Interpretatione* Ch. 9; Jan Łukasiewicz (1920 / 1922) | **$\mathbf{Ł}_3$ vs. $\mathbf{K}_3$ Matrix Evaluator:** [`labs/06_lukasiewicz_three_valued.py`](labs/06_lukasiewicz_three_valued.py) |
+| 07 | 9–10 | Intuitionistic / Constructive Logic | L.E.J. Brouwer (1912); Arend Heyting, *Intuitionism* (1956) | **Core Lean Lab 2 (Constructive Kernel):** [`Lab02_BrouwerHeytingIntuitionism.lean`](LogicTutorial/Lab02_BrouwerHeytingIntuitionism.lean) |
+| 08 | 11–12 | Modal Logic & Possible Worlds | C.I. Lewis (1918) Ch. V; Ruth Barcan Marcus (1961); Saul Kripke (1963) | **Z3 Kripke Frame Explorer:** [`labs/08_kripke_possible_worlds.py`](labs/08_kripke_possible_worlds.py) + [Modal Logic Playground](https://rkirsling.github.io/modallogic/) |
+| 09 | 13–14 | Paraconsistent Logic & Dialetheism | Nuel Belnap, "How a Computer Should Think" (1977); Graham Priest (1979) | **Belnap 4-Valued Contradictory DB:** [`labs/09_belnap_paraconsistent_db.py`](labs/09_belnap_paraconsistent_db.py) |
+| 10 | 15 | Capstone: Proofs Are Programs | Philip Wadler, "Propositions as Types" (2015); Per Martin-Löf (1983) | **Core Lean Lab 3 (Curry-Howard):** [`Lab03_CurryHowardProofsAsPrograms.lean`](LogicTutorial/Lab03_CurryHowardProofsAsPrograms.lean) |
 
 ---
 
 ## Repository Guide
 
-- **[`SYLLABUS.md`](SYLLABUS.md)** — Full 15-week seminar guide: exact reading assignments, historical/philosophical notes, SJC-style opening questions, chalkboard exercises, and Lean 4 mappings.
-- **[`CURRICULUM_PLAN.md`](CURRICULUM_PLAN.md)** — Pedagogical design, critique of the original 15-week arc, pacing adjustments, and rationale for primary-text pairings.
-- **[`RESOURCES.md`](RESOURCES.md)** — Verified open-access links, public-domain translations, companion grammar manuals (van Heijenoort, Avigad's *LAMR* and *Theorem Proving in Lean 4*), and reference texts.
-- **[`LogicTutorial/`](LogicTutorial/)** — Ten self-contained Lean 4 modules (pure Lean 4 core + `Std`, **no Mathlib required**) with worked examples and `sorry` exercises mapped to each unit.
-- **[`Solutions/`](Solutions/)** — Complete, `sorry`-free reference proofs for every exercise across all 10 units, verified with `leanchecker` on Lean 4.35.0.
+- **[`SYLLABUS.md`](SYLLABUS.md)** — Full 15-week seminar guide: exact reading assignments, historical/philosophical notes, SJC-style opening questions, chalkboard exercises, and weekly computational labs.
+- **[`CURRICULUM_PLAN.md`](CURRICULUM_PLAN.md)** — Critique of the 15-week arc, pacing refinements, and why we match each era to its most natural computational tool rather than forcing Lean onto every week.
+- **[`RESOURCES.md`](RESOURCES.md)** — Verified open-access links, companion grammar manuals (van Heijenoort, Avigad's *LAMR* and *Theorem Proving in Lean 4*), and browser playgrounds.
+- **[`labs/`](labs/)** — Eight self-contained Python / CaDiCaL / Z3 scripts covering Aristotle, Boole/SAT, Frege, Wittgenstein, Tarski, Łukasiewicz, Kripke frames, and Belnap's 4-valued database.
+- **[`LogicTutorial/`](LogicTutorial/)** — The **3 Core Lean 4 Labs** (Gentzen Natural Deduction, Brouwer/Heyting Intuitionism, and Curry-Howard), using pure Lean 4 core with **zero external dependencies**.
+- **[`OptionalLean/`](OptionalLean/)** — Seven bonus Lean 4 shallow-embedding modules for readers who want extra Lean proof practice on the remaining weeks.
+- **[`Solutions/`](Solutions/)** — Complete, `sorry`-free reference proofs for every Lean exercise (`LogicTutorial/` and `OptionalLean/`), verified with `leanchecker`.
 
 ---
 
-## How Each Week Works (Seminar + Practicum)
-
-At St. John's, you don't learn Greek from Plato alone—you keep a grammar manual beside the primary text. Each week pairs:
-
-1. **Seminar (90 min):** Read the primary text closely. Open with a genuine philosophical question from [`SYLLABUS.md`](SYLLABUS.md) (no lecturing—work through the text and the chalkboard together).
-2. **Practicum (60 min):** Translate the week's core logical move into modern notation and prove it in the corresponding `LogicTutorial/UnitXX_*.lean` file, using Jeremy Avigad's [*Theorem Proving in Lean 4*](https://lean-lang.org/theorem_proving_in_lean4/) or [*Logic and Mechanized Reasoning*](https://avigad.github.io/lamr/) as your grammar manual.
-
----
-
-## Quickstart: Running the Lean 4 Practicum
-
-This repository uses **pure Lean 4 core + `Std`** (targeting **Lean 4.35.0**, with **zero external Lake dependencies**) and deliberately omits a `lean-toolchain` pin so it builds directly against the native Fedora system toolchain without `elan` downloading a separate compiler.
+## Quickstart
 
 ### Fedora Linux (Recommended — `mhough/scientific` COPR)
 
-The complete Lean 4.35.0 stack, pre-built Lake libraries, and automated theorem provers are packaged natively as RPMs in the [`mhough/scientific`](https://copr.fedorainfracloud.org/coprs/mhough/scientific/) COPR repository:
+All theorem-proving, SAT, SMT, and ATP tools used across the 15 weeks are packaged natively as RPMs:
 
 ```bash
 sudo dnf copr enable mhough/scientific
-sudo dnf install lean4
+sudo dnf install lean4 python3-z3 cadical
+# Optional first-order ATP & extended Lean libraries:
+sudo dnf install vampire lean4-batteries lean4-aesop
 ```
 
-*(Note: `lean4` automatically pulls in `cadical` for SAT-backed `bv_decide` proofs and `leangz`, and ships `lean`, `lake`, and `leanchecker`. Optional companion packages for Jeremy Avigad's *Logic and Mechanized Reasoning* and extended Lean exploration: `sudo dnf install lean4-batteries lean4-aesop lean4-mathlib lean-repl python3-leanclient vampire python3-z3`.)*
-
-Then clone, build, and kernel-check:
+Run any era lab or build the Lean 4 modules immediately:
 
 ```bash
 git clone https://github.com/m9h/spinning-up-in-logic.git
 cd spinning-up-in-logic
+
+# Run a Python / SAT / Z3 era lab:
+python3 labs/01_aristotle_syllogisms.py
+python3 labs/08_kripke_possible_worlds.py
+
+# Build the 3 Core Lean 4 Labs (+ OptionalLean & Solutions):
 lake build
-lake check
 ```
 
-### macOS / Other Linux (`elan`)
+### macOS / Other Linux (or Zero-Install Browser Mode)
 
-1. Install `elan` following the [Lean 4 Quickstart](https://lean-lang.org/lean4/doc/quickstart.html), set `elan default leanprover/lean4:v4.35.0`, and install the **lean4** extension in VS Code.
-2. Clone and run `lake build`.
-3. Open any file in `LogicTutorial/` in VS Code, place your cursor on a `sorry` exercise, and watch the Lean Infoview show the exact goal state and hypotheses.
+- **Python / Z3 labs:** `pip install -r requirements.txt` (`labs/02_boole_and_sat.py` includes a pure-Python DPLL fallback if `cadical` is not installed).
+- **Lean 4 labs (zero-install option):** Because our 3 Core Lean 4 Labs use zero external libraries, you can paste any file from [`LogicTutorial/`](LogicTutorial/) straight into the **[Lean 4 Web Playground](https://live.lean-lang.org/)** in your browser—or install `elan` (`elan default leanprover/lean4:v4.35.0`) + the VS Code `lean4` extension locally.
 
 ---
 
 ## License
 
-All curriculum materials, syllabus notes, and Lean 4 exercises are released under the [Apache License 2.0](LICENSE). Primary historical texts are linked to external public-domain or open-access repositories where available.
+All curriculum materials, syllabus notes, Python scripts, and Lean 4 exercises are released under the [Apache License 2.0](LICENSE).

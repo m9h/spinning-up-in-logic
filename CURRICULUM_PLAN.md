@@ -52,8 +52,19 @@ This document records a structural critique of the original outline, concrete pa
 
 ---
 
-## 3. Design Principles for the Lean 4 Practicum
+## 3. Design Principles for the Computational Practicum ("Right Machine for the Era")
 
-1. **Zero External Dependencies (System Lean 4.35 Core + `Std`):** We intentionally avoid requiring `Mathlib` in `lakefile.toml` and omit `lean-toolchain` so Fedora users can `sudo dnf install lean4` (from `mhough/scientific`) and run `lake build` offline in seconds against the system 4.35.0 toolchain (including CaDiCaL-backed `bv_decide` in Unit 02). Optional pre-built RPMs (`lean4-batteries`, `lean4-aesop`, `lean4-mathlib`, `vampire`, `python3-z3`) are available immediately when students want automation or ATP comparisons.
-2. **Shallow Embeddings for Non-Classical Logics:** Lean 4's native logic is *constructive type theory* (intuitionistic higher-order logic, with `Classical.em` available on demand). That makes Units 01–05, 07, and 10 native to Lean's own `Prop`! For Units 06 (Łukasiewicz $\mathbf{Ł}_3$), 08 (Kripke frames), and 09 (Belnap $\mathbf{FDE}$ & Priest $\mathbf{LP}$), we define the truth-value inductive types and Kripke frame structures directly in Lean 4 so students *build* the non-classical semantics and watch classical laws (like LEM or Explosion) fail by counterexample.
-3. **Worked Examples + `sorry` Exercises:** Every module includes 2–3 complete proofs to read first, followed by 3–5 `sorry` exercises calibrated for beginners.
+Forcing Lean 4 onto *every* week creates unnecessary friction: in Weeks 1–5, Natural Deduction has not even been invented yet, and in Weeks 8, 11–12, and 13–14, encoding non-classical semantics inside Lean's meta-logic forces beginners to wrestle with inductive embeddings when they should be exploring truth matrices, Kripke graphs, and contradictory databases directly.
+
+Instead, we match each historical breakthrough to the computational tool that makes its core idea most visceral:
+
+1. **Finite-Domain Enumeration, SAT (`cadical`), and SMT (`z3`) for Semantic & Pre-Gentzen Weeks:**
+   - **Week 1 (`01_aristotle_syllogisms.py`):** Exhaustively checking all 256 categorical moods immediately reveals why Aristotle got 24 valid moods (*existential import*: *Barbari*, *Darapti*) while modern empty-set semantics gets 15.
+   - **Week 2 (`02_boole_and_sat.py`) & Week 5 (`04a_wittgenstein_truth_tables.py`):** Connects Boole's 1854 equations and Wittgenstein's $2^n$ truth tables directly to modern **CDCL SAT solving** (`cadical`), following Jeremy Avigad's *Logic and Mechanized Reasoning*.
+   - **Weeks 3–4 (`03_frege_quantifiers_z3.py`) & Week 7 (`05_tarski_models_z3.py`):** Uses **Z3** (and optional **Vampire** TPTP) to test multiple generality and synthesize concrete finite Tarskian countermodels $\mathcal{M}$ before students ever write a tactic proof.
+   - **Week 8 (`06_lukasiewicz_three_valued.py`), Weeks 11–12 (`08_kripke_possible_worlds.py` + Ross Kirsling's *Modal Logic Playground*), & Weeks 13–14 (`09_belnap_paraconsistent_db.py`):** Interactive truth matrices, Z3 Kripke frame countermodel synthesis, and a live simulation of Belnap's 1977 4-valued contradictory sensor database.
+2. **A Focused 3-Lab Core Lean 4 Arc (`LogicTutorial/`):**
+   - **Core Lab 1 (Week 6 — Gentzen):** Visual warmup in *The Incredible Proof Machine*, followed by [`Lab01_GentzenNaturalDeduction.lean`](LogicTutorial/Lab01_GentzenNaturalDeduction.lean)—introducing Lean 4 right when Gentzen's Intro/Elim rules explain every tactic (`intro`, `apply`, `constructor`, `cases`, `exfalso`).
+   - **Core Lab 2 (Weeks 9–10 — Brouwer & Heyting):** [`Lab02_BrouwerHeytingIntuitionism.lean`](LogicTutorial/Lab02_BrouwerHeytingIntuitionism.lean)—experiencing first-hand why Lean's constructive kernel proves `¬¬(P ∨ ¬P)` without `Classical` while blocking `P ∨ ¬P`.
+   - **Core Lab 3 (Week 15 — Curry-Howard):** [`Lab03_CurryHowardProofsAsPrograms.lean`](LogicTutorial/Lab03_CurryHowardProofsAsPrograms.lean)—stripping away `by` tactics to reveal that proofs *are* $\lambda$-calculus programs.
+3. **Optional Deep-Dive Lean Embeddings (`OptionalLean/` & `Solutions/`):** The 7 non-core Lean modules (Aristotle, Boole/`bv_decide`, Frege, Tarski soundness, Łukasiewicz, Kripke frames, and Belnap/Priest) remain available in [`OptionalLean/`](OptionalLean/)—with complete kernel-checked solutions in [`Solutions/`](Solutions/)—for participants who want extra Lean practice.

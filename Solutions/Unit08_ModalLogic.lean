@@ -1,4 +1,4 @@
-import LogicTutorial.Unit08_ModalLogic
+import OptionalLean.Unit08_ModalLogic
 
 /-!
 # Reference Solutions — Unit 08: Modal Logic & Possible Worlds — Lewis, Marcus, & Kripke

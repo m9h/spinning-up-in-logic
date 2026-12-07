@@ -14,8 +14,14 @@ All theorem-proving, SAT/SMT, and first-order ATP tools used in this curriculum 
 
 ```bash
 sudo dnf copr enable mhough/scientific
-sudo dnf install lean4 lean4-batteries lean4-aesop vampire python3-z3
+sudo dnf install lean4 python3-z3 cadical vampire lean4-batteries lean4-aesop
 ```
+
+### Zero-Install Interactive Browser Playgrounds
+- **[The Incredible Proof Machine](https://incredible.pm/)** (Joachim Breitner) — Visual drag-and-drop Gentzen natural deduction warmup for Week 6.
+- **[Lean 4 Web Playground](https://live.lean-lang.org/)** — Run any of the 3 Core Lean 4 Labs in a browser with zero local setup.
+- **[Lean Game Server](https://adam.math.hhu.de/)** — Interactive *Natural Number Game* and *Logic Game* in Lean 4.
+- **[Modal Logic Playground](https://rkirsling.github.io/modallogic/)** (Ross Kirsling) — Interactive directed-graph canvas for Kripke possible-worlds models in Weeks 11–12.
 
 ### Companion Books (Keep Beside the Primary Texts)
 
