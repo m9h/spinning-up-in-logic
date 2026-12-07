@@ -25,7 +25,7 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
 ---
 
 ### Week 2 (Unit 02): Algebraizing Thought — George Boole
-- **Primary Text:** George Boole, *An Investigation of the Laws of Thought* (1854), Ch. I–III.
+- **Primary Text:** George Boole, *An Investigation of the Laws of Thought* (1854), Ch. II–III *(optional: Ch. I introductory essay)*.
 - **Companion Manual:** *Logic and Mechanized Reasoning* (Ch. 1–2).
 - **Reading Notes:**
   - Boole treats elective symbols $x, y$ as operators selecting classes from a universe $1$ (with $0$ as Nothing). Conjunction is multiplication ($xy$); exclusive disjunction is addition ($x + y$ when disjoint).
@@ -44,7 +44,7 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
 - **Primary Texts:**
   - **Week 3:** Gottlob Frege, *Begriffsschrift* (1879), Preface & Part I (§§1–12).
   - **Week 4:** Gottlob Frege, "On Sense and Reference" (*Über Sinn und Bedeutung*, 1892) (optional: *Begriffsschrift* §§13–22 and §§23–31 on the ancestral).
-- **Companion Manual:** *Theorem Proving in Lean 4*, Ch. 4 ("Quantifiers and Equality").
+- **Companion Manual:** *Logic and Mechanized Reasoning* (first-order logic sections; *Theorem Proving in Lean 4*, Ch. 4 is optional preview).
 - **Reading Notes:**
   - **Week 3:** Frege's masterstroke is replacing subject-predicate grammar ("Socrates is mortal") with mathematical **function-argument** structure ($\text{Mortal}(\text{Socrates})$). This immediately unlocks *multiple generality* ($\forall x \exists y \, R(x, y)$ vs. $\exists y \forall x \, R(x, y)$)—something neither Aristotle nor Boole could express cleanly.
   - **Week 4:** Why does "$a = b$" carry cognitive value while "$a = a$" is trivial? Frege splits meaning into *Sinn* (Sense: mode of presentation) and *Bedeutung* (Reference: the object itself)—and argues that the *Bedeutung* of a whole declarative sentence is its **Truth Value** (the True or the False).
@@ -61,8 +61,8 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
 
 ### Weeks 5–6 (Unit 04): Truth Tables & Natural Deduction — Wittgenstein & Gentzen
 - **Primary Texts:**
-  - **Week 5 (first half):** Ludwig Wittgenstein, *Tractatus Logico-Philosophicus* (1921), Props 4.46–4.466 and 5.15 (optional: 5.502 on the N-operator).
-  - **Week 5 (second half) & Week 6:** Gerhard Gentzen, "Investigations into Logical Deduction" (1934), §§I–II (`NJ` and `NK`).
+  - **Week 5 (first half):** Ludwig Wittgenstein, *Tractatus Logico-Philosophicus* (1921), Props 4.31, 4.442, 4.46–4.466, and 5.15 *(optional: 5.502 on the N-operator)*.
+  - **Week 5 (second half) & Week 6:** Gerhard Gentzen, "Investigations into Logical Deduction" (1934), §I and §II.1–5 (`NJ` and `NK`; *optional: Hilbert-equivalence remarks*).
 - **Companion Manual:** *Theorem Proving in Lean 4*, Ch. 3 ("Propositions and Proofs").
 - **Reading Notes:**
   - **Wittgenstein:** A tautology ($P \lor \neg P$) is true in every row of the truth table—and therefore "says nothing" about the world (it has zero empirical content). Contradictions say nothing for the opposite reason.
@@ -78,7 +78,7 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
 ---
 
 ### Week 7 (Unit 05): Syntax vs. Semantics — Alfred Tarski
-- **Primary Text:** Alfred Tarski, "The Semantic Conception of Truth and the Foundations of Semantics" (1944), §§4 and 7–9. *(Optional deeper reading: "The Concept of Truth in Formalized Languages", 1933, Intro & §1.)*
+- **Primary Text:** Alfred Tarski, "The Semantic Conception of Truth and the Foundations of Semantics" (1944), §§3–4 and 7–9. *(Optional deeper reading: "The Concept of Truth in Formalized Languages", 1933, Intro & §1.)*
 - **Companion Manual:** *Logic and Mechanized Reasoning*, Ch. 3–4 (syntax vs. valuation semantics).
 - **Reading Notes:**
   - Tarski distinguishes **object language** (the formal language we are studying) from **metalanguage** (the richer language in which we talk *about* it).
@@ -115,7 +115,7 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
 ### Weeks 9–10 (Unit 07): Intuitionistic / Constructive Logic — Brouwer & Heyting
 - **Primary Texts:**
   - **Week 9:** L.E.J. Brouwer, "Intuitionism and Formalism" (1912/1913).
-  - **Week 10:** Arend Heyting, *Intuitionism: An Introduction* (1956), Ch. I ("Disputation") & Ch. VII (Logic).
+  - **Week 10:** Arend Heyting, *Intuitionism: An Introduction* (1956), Ch. I ("Disputation", pp. 1–12; *optional reference: Ch. VII on formal intuitionistic axioms*).
 - **Companion Manual:** *Theorem Proving in Lean 4*, Ch. 3 & 5 (constructive `Prop` vs. `Classical`).
 - **Reading Notes:**
   - Brouwer argues that mathematics is a *mental construction*, not a game of marks on paper. Saying "there exists an $x$ with property $P$" is meaningless unless you can *construct* $x$.
@@ -132,8 +132,8 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
 
 ### Weeks 11–12 (Unit 08): Modal Logic & Possible Worlds — Lewis, Marcus, & Kripke
 - **Primary Texts:**
-  - **Week 11:** C.I. Lewis, *A Survey of Symbolic Logic* (1918), Ch. V + Saul Kripke, "Semantical Considerations on Modal Logic" (1963), §§1–3.
-  - **Week 12:** Ruth Barcan Marcus, "Modalities and Intensional Languages" (1961) + Kripke (1963), §4.
+  - **Week 11:** C.I. Lewis, *A Survey of Symbolic Logic* (1918), Ch. V, §I *(rest of Ch. V optional)* + Saul Kripke, "Semantical Considerations on Modal Logic" (1963), §§1–3.
+  - **Week 12:** Ruth Barcan Marcus, "Modalities and Intensional Languages" (1961), pp. 303–313 *(rest optional)* + Kripke (1963), §4.
 - **Reading Notes:**
   - **Week 11:** Classical material implication ($P \to Q$) makes "If the moon is made of cheese, then $2+2=4$" true. Lewis introduces strict implication ($\Box(P \to Q)$). Kripke gives $\Box$ and $\Diamond$ a crystal-clear semantics: a triple $(W, R, V)$ of **possible worlds** $W$, an **accessibility relation** $R$, and a valuation $V$. Different properties of $R$ (reflexive, transitive, symmetric) correspond to different modal axioms ($\mathbf{T}, \mathbf{S4}, \mathbf{S5}$)!
   - **Week 12:** Moving from *propositional* to *quantified* modal logic raises deep metaphysical puzzles: Does $\forall x \Box Fx \to \Box \forall x Fx$ (the Barcan Formula) hold? It holds with constant domains. Under standard varying-domain semantics it also holds when the domains decrease along accessibility arrows.
@@ -151,7 +151,7 @@ Each week is structured as a **90-minute SJC-style seminar** (primary text + cha
 ### Weeks 13–14 (Unit 09): Paraconsistent Logic & Dialetheism — Belnap & Priest
 - **Primary Texts:**
   - **Week 13:** Nuel Belnap, "How a Computer Should Think" (1977) *(companion: "A Useful Four-Valued Logic", 1977)*.
-  - **Week 14:** Graham Priest, "The Logic of Paradox" (1979).
+  - **Week 14:** Graham Priest, "The Logic of Paradox" (1979), §§I–IV *(optional: §§V–VI on quantifiers and metatheory)*.
 - **Reading Notes:**
   - In classical (and intuitionistic!) logic, **Explosion** (*ex falso quodlibet*: $P \land \neg P \vdash Q$) holds: one contradiction infects the entire database and proves every sentence.
   - **Belnap** asks: how should a computer reason when two sensors feed it contradictory data ($T$ and $F$)? He introduces four epistemic states: `None` (neither), `T`, `F`, and `Both` (told both).
