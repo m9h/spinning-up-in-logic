@@ -1,70 +1,65 @@
-# Curriculum Architecture: Scope, Pacing & Methodological Design
+# Curriculum Architecture: Four-Part Arc, Scaffolding & Methodological Design
 
-This 15-week primary-source curriculum approaches formal logic neither purely as an uninterpreted syntactic calculus nor solely as informal philosophical history, but as a continuous foundational inquiry in which formal systems are constructed to resolve specific conceptual problems—and subsequent non-classical frameworks emerge through systematic revision of classical proof rules or semantic assumptions.
+This 18-week, 14-unit primary-source curriculum approaches formal logic neither purely as an uninterpreted syntactic calculus nor solely as informal philosophical history, but as a cumulative conceptual arc: **from classical logic (Part I), through formalization and metatheory (Part II), across non-classical, intensional, and substructural logics (Part III), building systematically to a capstone study of the Curry–Howard–Lambek correspondence (Part IV)**.
 
-This document specifies the structural design of the syllabus, textual scope refinements across the fifteen weeks, and the pedagogical rationale governing the computational practica and Lean 4 formalizations.
-
----
-
-## 1. Structural Foundations of the Syllabus
-
-1. **Week 1 Juxtaposition (Aristotle and Chrysippus):** Standard introductory texts frequently commence with truth-functional connectives without addressing why ancient *propositional* logic (Stoic dialectic) and *categorical term* logic (Aristotelian syllogistic) constituted distinct formal paradigms requiring eventual unification. Pairing *Prior Analytics* with Sextus Empiricus's exposition of the five Stoic indemonstrables renders the significance of Frege's 1879 polyadic predicate calculus immediately apparent.
-2. **Gentzen (1934) as the Proof-Theoretic Entryway to Lean 4:** Omitting Hilbert-style axiomatic derivations (such as *Principia Mathematica*) in favor of Gentzen's Natural Deduction establishes a direct correspondence with interactive theorem proving. Gentzen's introduction and elimination rules correspond directly to Lean 4's core tactics (`intro`, `exact`, `apply`, `constructor`, `cases`, and `exfalso`).
-3. **Tarski (Week 7) as the Metatheoretic Pivot:** Situating Tarski's distinction between syntactic derivability ($\vdash$) and semantic consequence ($\models$) at the midpoint of the course furnishes the precise metatheoretic vocabulary required for Part II: classical logic may be modified either by generalizing its *semantic valuations and model structures* (Łukasiewicz, Kripke, Belnap, Priest) or by constraining its *rules of inference* to constructive justification (Brouwer, Heyting).
-4. **The Type-Theoretic Capstone (Wadler and Martin-Löf):** Concluding with the Curry–Howard correspondence situates Lean 4 not merely as an automated verification tool, but as the mathematical synthesis of proof theory and computation.
+This document specifies the structural design of the four parts, the progressive scaffolding preparing the categorical capstone, close-reading textual scope across the eighteen weeks, and the methodological rationale governing the Python/SAT/Z3 practica and Lean 4 formalizations.
 
 ---
 
-## 2. Textual Scope & Pacing Refinements
+## 1. The Four-Stage Conceptual Arc
 
-### A. Week 1 — Restricting *Prior Analytics* to the Assertoric Syllogistic
-- **Scope consideration:** *Prior Analytics* Book I, Chapters 1–7 includes Chapter 3 on modal syllogisms (apodeictic and problematic premises), an intricate interpretive domain that obscures the structural comparison between categorical term logic and Stoic propositional inference.
-- **Assignment structure:** Assign **Book I, Chapters 1–2 and 4–6** (definitions of premise, term, syllogism, conversion rules, and the three assertoric figures). Reserve Chapter 3 as an optional historical point of comparison during **Weeks 11–12 (Modal Logic)**.
-
-### B. Weeks 3–4 — Differentiating *Begriffsschrift* from *Über Sinn und Bedeutung*
-- **Scope consideration:** Frege's *Begriffsschrift* (1879) develops a two-dimensional formal ideography for quantification, whereas *Über Sinn und Bedeutung* (1892) addresses philosophical semantics, identity statements, and intensional contexts. Treating both simultaneously can conflate syntactic quantification with theories of meaning.
-- **Assignment structure:**
-  - **Week 3:** *Begriffsschrift* Preface and Part I (§§1–12). Analyze Frege's judgment stroke (`⊢`), content stroke, material conditional, negation, and concavity quantifier, translating his two-dimensional derivations into contemporary first-order notation ($\forall x \exists y$) and Lean quantifier syntax (`∀`, `∃`).
-  - **Week 4:** "On Sense and Reference" (analyzing cognitive significance in $a = a$ versus $a = b$, truth-values as the *Bedeutung* of declarative sentences, and referential opacity in oblique contexts), retaining *Begriffsschrift* §§13–22 and §§23–31 (on the ancestral of a relation) as optional extensions.
-
-### C. Weeks 5–6 — Allocating Extended Instructional Weight to Natural Deduction
-- **Scope consideration:** While Wittgenstein's *Tractatus* raises substantial philosophical questions regarding logical truth, mechanical evaluation of truth-functional matrices can be mastered within a single session. Gentzen's Natural Deduction, by contrast, provides the proof-theoretic foundation for the remainder of the curriculum.
-- **Assignment structure:** Allocate **Week 5 (first half)** to *Tractatus* Props 4.31, 4.442, 4.46–4.466, and 5.15 (truth-functions and tautology as devoid of empirical content, with Prop. 5.502 on the joint-denial operator `N` optional), and dedicate **1.5 weeks** to Gentzen's "Investigations into Logical Deduction" §I and §II.1–5 (comparing intuitionistic `NJ` and classical `NK`, introduction/elimination symmetries, and *ex falso quodlibet*).
-
-### D. Week 7 — Prioritizing Tarski (1944) Alongside Tarski (1933)
-- **Scope consideration:** Tarski's 1933 monograph (*The Concept of Truth in Formalized Languages*, Introduction and §1) employs specialized Polish-school metamathematical notation that can impede an initial one-week study of semantic truth definitions.
-- **Assignment structure:** Designate Tarski's 1944 exposition *"The Semantic Conception of Truth and the Foundations of Semantics"* (§§3–4 and 7–9) as the primary required text—focusing on the object-language/metalanguage hierarchy, Convention T, and $\vdash$ versus $\models$—while retaining the 1933 monograph (Introduction and §1) as supplementary technical reading.
-
-### E. Weeks 11–12 — Distinguishing Propositional from Quantified Modal Logic
-- **Scope consideration:** Kripke's (1963) *"Semantical Considerations on Modal Logic"* develops propositional relational frames $(W, R, V)$ in §§1–3 before introducing world-relative quantification domains in §4. Conversely, Ruth Barcan Marcus's (1961) *"Modalities and Intensional Languages"* focuses directly on quantified modal logic, the Barcan Formula ($\forall x \Box Fx \to \Box \forall x Fx$), and substitutivity of identicals across modal contexts.
-- **Assignment structure:**
-  - **Week 11:** C.I. Lewis (1918, Chapter V, §I on strict versus material implication) paired with Kripke (1963, §§1–3: normal modal systems $\mathbf{K}, \mathbf{T}, \mathbf{S4}, \mathbf{S5}$ and frame correspondence).
-  - **Week 12:** Ruth Barcan Marcus (1961, pp. 303–313) paired with Kripke (1963, §4 on varying versus constant domains and countermodels to the Barcan Formula).
-
-### F. Weeks 13–14 — Pairing Belnap (1977) with Priest (1979)
-- **Bibliographic note:** In 1977, Nuel Belnap published two complementary essays presenting his four-valued logic ($\{\mathbf{T}, \mathbf{F}, \mathbf{Both}, \mathbf{None}\}$):
-  1. *"How a Computer Should Think"* (in Ryle, ed., *Contemporary Aspects of Philosophy*) — a clear conceptual exposition motivating paraconsistent inference for automated databases subject to inconsistent inputs.
-  2. *"A Useful Four-Valued Logic"* (in Dunn & Epstein, eds., *Modern Uses of Multiple-Valued Logic*) — a formal algebraic presentation based on bilattices of truth and information.
-- **Assignment structure:** Assign *"How a Computer Should Think"* as the primary reading (with *"A Useful Four-Valued Logic"* as a formal reference) alongside Graham Priest's *"The Logic of Paradox"* (1979, §§I–IV) to contrast epistemic paraconsistency with ontological dialetheism.
-
-### G. Week 15 — Wadler (2015) as Primary Synthesis, Martin-Löf (1983) as Advanced Extension
-- **Assignment structure:** Philip Wadler's *"Propositions as Types"* (2015) offers a concise historical and technical synthesis connecting Gentzen, Curry, Howard, and Martin-Löf. Pair this reading with explicit comparisons between Lean 4 tactic scripts and underlying $\lambda$-calculus proof terms (`fun x => ...`, `Prod.mk`, `Sum.inl`). Retain Per Martin-Löf's 1983 Siena Lectures (*On the Meanings of the Logical Constants and the Justifications of the Logical Laws*) as an advanced supplementary monograph.
+1. **Part I — Classical Logic (Weeks 1–5, Units 01–04):**
+   - Establishes why ancient *categorical term* logic (Aristotle) and *propositional connective* logic (Chrysippus/Stoics) constituted distinct paradigms, how Boole algebraized class selection via idempotence ($x^2 = x$), how Frege unified propositional and relational inference via function–argument syntax and variable-binding quantifiers, and how Wittgenstein's *Tractatus* characterized classical propositional validity through $2^n$ truth-functional matrices.
+2. **Part II — Formalization & Metatheory (Weeks 6–7, Units 05–06):**
+   - Makes **formalization itself** an explicit object of philosophical and mathematical analysis rather than merely a background notation.
+   - **Unit 05 (Gentzen & Hilbert)** examines the transition from informal proof to finitary formal derivation systems—contrasting Hilbert-style axiomatics against Gentzen's Natural Deduction (`NJ`/`NK`) and Sequent Calculus (`LJ`/`LK`), and introducing mechanized proof checking in **Lean 4** (`Lab01_GentzenNaturalDeduction.lean`).
+   - **Unit 06 (Tarski & Gödel)** stratifies object language and metalanguage, distinguishing syntactic derivability ($\Gamma \vdash \varphi$) from model-theoretic consequence ($\Gamma \models \varphi$). Soundness and Completeness bridge proof formalization and semantic interpretation, furnishing the exact coordinates required for Part III: non-classical logics arise either by transforming *semantic structures and valuations* ($\models$) or by revising *inference and structural rules* ($\vdash$).
+3. **Part III — Non-Classical, Intensional & Substructural Logics (Weeks 8–16, Units 07–12):**
+   - **Intensional & Relational Generalizations (Weeks 8–10):** **Modal Logic** (Unit 07: Lewis, Barcan Marcus, Kripke frames $(W, R, V)$) generalizes truth from a single static universe to relational worlds; **Temporal Logic** (Unit 08: Prior's bidirectional tense logic $\mathbf{G}, \mathbf{H}, \mathbf{F}, \mathbf{P}$ and Pnueli's LTL $\mathbf{X}, \mathbf{F}, \mathbf{G}, \mathbf{U}$) specializes relational semantics to flows of time $(T, <)$ and infinite computation traces for concurrent program verification.
+   - **Many-Valued & Paraconsistent Valuations (Weeks 11–13):** **Łukasiewicz** (Unit 09) revisits Aristotle's future-contingents sea-battle—immediately following Prior's temporal analysis—by relaxing bivalence to $\{1, \frac{1}{2}, 0\}$, while **Belnap and Priest** (Unit 10) relax consistency to four-valued bilattices ($\mathbf{FDE}$) and dialetheist matrices ($\mathbf{LP}$) to block *ex falso quodlibet*.
+   - **Constructive & Substructural Proof Theory (Weeks 14–16):** Positioning **Intuitionistic Logic** (Unit 11: Brouwer & Heyting, `Lab02_BrouwerHeytingIntuitionism.lean`) and **Linear Logic** (Unit 12: Girard) at the culmination of Part III creates a direct proof-theoretic runway into the capstone. Under the BHK interpretation, proofs become structured mathematical constructions rather than mere truth-values; under Girard's substructural analysis, restricting Gentzen's implicit **Weakening** and **Contraction** rules reveals propositions as consumable resources ($A \otimes B$, $A \multimap B$, $A \mathbin{\&} B$, $!A$).
+4. **Part IV — Capstone: The Curry–Howard–Lambek Correspondence (Weeks 17–18, Units 13–14):**
+   - **Unit 13 (Curry–Howard):** Synthesizes Gentzen's intuitionistic natural deduction with Church and Martin-Löf's typed $\lambda$-calculi (`Lab03_CurryHowardProofsAsPrograms.lean`), identifying propositions with types, proofs with functional programs, and cut/detour elimination with $\beta\eta$-evaluation.
+   - **Unit 14 (Lambek & the Rosetta Stone):** Introduces Joachim Lambek's third pillar—**Cartesian Closed Categories (CCCs)**—in `Lab04_LambekCategoricalLogic.lean`. Proofs become morphisms, Gentzen's hypothesis and cut rules become categorical identity and composition, conjunction and implication become categorical products and exponential adjunctions ($\mathrm{Hom}(X \times A, B) \cong \mathrm{Hom}(X, B^A)$), and Baez & Stay's *Rosetta Stone* explains why relaxing Cartesian diagonals ($\Delta_A : A \to A \times A$) to **Symmetric Monoidal Closed Categories** recovers Girard's Linear Logic from Unit 12.
 
 ---
 
-## 3. Methodological Principles for the Computational Practica
+## 2. Progressive Scaffolding Toward Curry–Howard–Lambek
 
-Requiring full formalization in Lean 4 during every week introduces artificial metatheoretic overhead: in Weeks 1–5, natural deduction has not yet been formulated historically, while in Weeks 8, 11–12, and 13–14, shallowly embedding non-classical semantics within Lean's intuitionistic meta-logic diverts focus toward inductive data representations rather than direct analysis of truth matrices, relational frames, and paraconsistent consequence.
+To ensure that the Weeks 17–18 capstone reads as an inevitable synthesis rather than an abrupt disciplinary shift, categorical and type-theoretic motifs are seeded explicitly at four earlier milestones:
 
-Accordingly, each unit employs the computational paradigm most directly aligned with its formal apparatus:
+- **Unit 02 (Boole) & Unit 11 (Heyting) — *Thin (Posetal) Categories vs. Proof Relevance*:** Boolean and Heyting algebras organize propositions under an entailment preorder $A \le B$, where *at most one* witness connects $A$ to $B$ (formalized as `props_cat_is_thin` in `Lab04`). Contrasting posetal provability with *proof-relevant* systems—where distinct derivations constitute distinct morphisms $f \neq g : A \to B$ (`types_cat_is_proof_relevant`)—motivates lifting Heyting lattices to full categories.
+- **Unit 03 (Frege) — *Function–Argument Typing & Judgment Strokes*:** Frege's replacement of subject–predicate grammar by typed predicates (`P : α → Prop`) and his separation of judgeable content (`— A`) from asserted judgment (`⊢ A`) prepare Martin-Löf's type-theoretic judgment forms (`a : A`).
+- **Unit 05 (Gentzen) — *Structural Rules, Cut & Currying*:** Introducing Gentzen's Sequent Calculus alongside Natural Deduction highlights identity ($A \vdash A$), associative composition/cut ($A \vdash B, B \vdash C \implies A \vdash C$), currying (`(P ∧ Q → R) ↔ (P → Q → R)`, Exercise 1.2 in `Lab01`), and the structural rules of Weakening, Contraction, and Exchange.
+- **Unit 12 (Girard) — *Cartesian Products vs. Monoidal Tensors*:** Proving No-Cloning (`¬ MILL [A] (A ⊗ A)`) and No-Discarding (`¬ MILL [A, B] A`) in Multiplicative Linear Logic makes transparent why Cartesian categorical products (`A × B`, possessing projections $\pi_1, \pi_2$ and diagonal $\Delta_A$) enforce intuitionistic contraction and weakening, whereas monoidal tensors (`A ⊗ B`) do not.
 
-1. **Finite-Domain Enumeration, CDCL SAT (`cadical`), and SMT (`z3`) for Algebraic and Model-Theoretic Units:**
-   - **Week 1 (`01_aristotle_syllogisms.py`):** Exhaustive evaluation of all 256 four-figure categorical moods over finite power-set models demonstrates why non-empty term extensions validate 24 moods (including *Barbari* and *Darapti*), whereas modern empty-domain semantics validates 15.
-   - **Week 2 (`02_boole_and_sat.py`) and Week 5 (`04a_wittgenstein_truth_tables.py`):** Connects Boole's idempotent class algebra and Wittgenstein's $2^n$ truth-functional valuations to contemporary **CDCL SAT solving** (`cadical`), following the approach of Avigad, Heule, and Nawrocki's *Logic and Mechanized Reasoning*.
-   - **Weeks 3–4 (`03_frege_quantifiers_z3.py`) and Week 7 (`05_tarski_models_z3.py`):** Employs **Z3** (and optional first-order refutation via **Vampire** TPTP) to examine quantifier-alternation asymmetries and synthesize finite Tarskian countermodels $\mathcal{M}$.
-   - **Week 8 (`06_lukasiewicz_three_valued.py`), Weeks 11–12 (`08_kripke_possible_worlds.py` and Kirsling's *Modal Logic Playground*), and Weeks 13–14 (`09_belnap_paraconsistent_db.py`):** Evaluates three-valued truth matrices, searches bounded Kripke counterframes via Z3, and models Belnap's four-valued First-Degree Entailment ($\mathbf{FDE}$) database under contradictory assertions.
-2. **A Cohesive Three-Part Core Lean 4 Sequence (`LogicTutorial/`):**
-   - **Core Lab 1 (Week 6 — Gentzen):** Preliminary visual derivation in *The Incredible Proof Machine*, followed by [`Lab01_GentzenNaturalDeduction.lean`](LogicTutorial/Lab01_GentzenNaturalDeduction.lean), introducing Lean 4 precisely where Gentzen's introduction and elimination rules govern tactic reasoning (`intro`, `apply`, `constructor`, `cases`, `exfalso`).
-   - **Core Lab 2 (Weeks 9–10 — Brouwer and Heyting):** [`Lab02_BrouwerHeytingIntuitionism.lean`](LogicTutorial/Lab02_BrouwerHeytingIntuitionism.lean), demonstrating constructively within Lean's kernel why $\neg\neg(P \lor \neg P)$ is derivable without `Classical` axioms whereas $P \lor \neg P$ is not.
-   - **Core Lab 3 (Week 15 — Curry–Howard):** [`Lab03_CurryHowardProofsAsPrograms.lean`](LogicTutorial/Lab03_CurryHowardProofsAsPrograms.lean), replacing tactic abstractions with explicit $\lambda$-calculus terms to exhibit the Curry–Howard isomorphism between proofs and typed functional programs.
-3. **Supplementary Lean 4 Formalizations (`OptionalLean/` and `Solutions/`):** Seven additional Lean 4 modules formalizing Aristotelian syllogisms, Boolean algebra (`bv_decide`), Fregean quantifiers, Tarskian soundness, Łukasiewicz $\mathbf{Ł}_3$, Kripke correspondence, and Belnap/Priest paraconsistent matrices are provided in [`OptionalLean/`](OptionalLean/), accompanied by kernel-verified proofs in [`Solutions/`](Solutions/).
+---
+
+## 3. Close-Reading Textual Scope & Pacing Refinements
+
+- **Week 1 (Aristotle):** Restrict *Prior Analytics* Book I to **Chapters 1–2 and 4–6** (assertoric figures), reserving Chapter 3 on modal syllogisms as an optional historical point of comparison during Unit 07 (Modal Logic).
+- **Week 2 (Boole):** Focus close reading on *The Laws of Thought* **Chapters II–III** (elective symbols and idempotence $x^2 = x$), leaving Chapter I optional.
+- **Weeks 3–4 (Frege):** Separate *Begriffsschrift* Preface and Part I (**§§1–12**, formal ideography and nested quantification) in Week 3 from *"On Sense and Reference"* (1892, identity and intensional opacity) in Week 4, retaining *Begriffsschrift* §§13–22 and §§23–31 (on the ancestral) as optional extensions.
+- **Weeks 5–6 (Wittgenstein vs. Gentzen & Hilbert):** Assign *Tractatus* **Props 4.31, 4.442, 4.46–4.466, and 5.15** (with Prop. 5.502 on `N` optional) in Week 5 to close Part I on extensional truth-tables, then dedicate Week 6 to Gentzen's *"Investigations into Logical Deduction"* **§I and §II.1–5** (supplemented by selections from Hilbert's 1925 *"On the Infinite"* and Gentzen §III on sequent structural rules) to open Part II on proof formalization.
+- **Week 7 (Tarski):** Designate Tarski's 1944 *"The Semantic Conception of Truth"* (**§§3–4 and 7–9**) as the required close-reading text, retaining Tarski (1933, Intro & §1) and Gödel (1930/1931 completeness vs. incompleteness context) as supplementary technical readings.
+- **Weeks 8–10 (Modal $\rightarrow$ Temporal):** Pair C.I. Lewis (1918, **Ch. V, §I**) and Kripke (1963, **§§1–3**) in Week 8 with Ruth Barcan Marcus (1961, **pp. 303–313**) and Kripke (**§4**) in Week 9, followed directly in Week 10 by Arthur Prior (*Time and Modality*, 1957, **Ch. I–II**) and Amir Pnueli (*"The Temporal Logic of Programs"*, 1977, **§§1–3**).
+- **Week 11 (Łukasiewicz after Prior):** Studying *De Interpretatione* Ch. 9 and Łukasiewicz (1920/1922) immediately after Prior enables direct comparison between temporal/branching-time treatments of future contingents and truth-functional three-valued matrices ($\mathbf{Ł}_3$ vs. $\mathbf{K}_3$).
+- **Weeks 12–13 (Belnap & Priest):** Pair Belnap's *"How a Computer Should Think"* (1977) in Week 12 with Priest's *"The Logic of Paradox"* (1979, **§§I–IV**) in Week 13.
+- **Weeks 14–16 (Constructive $\rightarrow$ Linear):** Pair Brouwer (1912) in Week 14 and Heyting (1956, **Ch. I "Disputation", pp. 1–12**, with Ch. VII as optional formal reference) in Week 15 with Girard's *"Linear Logic"* (1987, **Introduction & §1.1–1.2**) and Wadler's *"A Taste of Linear Logic"* (1993, **§§1–3**) in Week 16.
+- **Weeks 17–18 (Two-Week CHL Capstone):** Dedicate Week 17 to Wadler (*"Propositions as Types"*, 2015) and Howard (1969/1980, **§§1–2**, with Martin-Löf 1983 as supplementary monograph), and Week 18 to Lambek & Scott (*Introduction to Higher-Order Categorical Logic*, 1986, **Part I, §§0–6**; foundational papers: Lambek 1968/1969) paired with Baez & Stay (*"A Rosetta Stone"*, 2010, **§§1–2 & §4**).
+
+---
+
+## 4. Methodological Design of the Computational Practica
+
+1. **Automated Decision Procedures & Model Synthesis (`labs/` — Python, `cadical`, `z3`):**
+   - **Classical Logic (Units 01–04):** Finite power-set enumeration of all 256 four-figure syllogistic moods (`01`), DIMACS CNF encoding and CaDiCaL CDCL SAT solving (`02`), Z3 first-order quantifier alternation and optional Vampire TPTP superposition (`03`), and Wittgenstein `N`-operator functional completeness (`04`).
+   - **Formalization Metatheory (Unit 06):** Z3 finite countermodel synthesis constructing a three-element non-abelian monoid (`06_tarski_models_z3.py`) to demonstrate semantic independence ($\text{Monoid} \not\models \text{Commutativity}$).
+   - **Non-Classical & Substructural Logics (Units 07–10, 12):** Bounded Z3 Kripke counterframe search (`07`), Prior temporal density/transitivity frame checks paired with Z3 Bounded Model Checking of mutual-exclusion protocols in Pnueli's LTL (`08`), $\mathbf{Ł}_3$/$\mathbf{K}_3$ matrices (`09`), Belnap four-valued database querying (`10`), and a focused dyadic sequent prover for Girard's Intuitionistic Linear Logic `{1, ⊗, &, ⊸, !}` (`12`).
+2. **A Four-Part Zero-Dependency Core Lean 4 Sequence (`LogicTutorial/`):**
+   - **Core Lab 01 (Unit 05 — Gentzen):** [`Lab01_GentzenNaturalDeduction.lean`](LogicTutorial/Lab01_GentzenNaturalDeduction.lean).
+   - **Core Lab 02 (Unit 11 — Brouwer & Heyting):** [`Lab02_BrouwerHeytingIntuitionism.lean`](LogicTutorial/Lab02_BrouwerHeytingIntuitionism.lean).
+   - **Core Lab 03 (Unit 13 — Curry–Howard):** [`Lab03_CurryHowardProofsAsPrograms.lean`](LogicTutorial/Lab03_CurryHowardProofsAsPrograms.lean), including $\lambda$-combinators, products, coproducts, CPS double negation, and dependent $\Sigma/\Pi$ currying.
+   - **Core Lab 04 (Unit 14 — Lambek & CCCs):** [`Lab04_LambekCategoricalLogic.lean`](LogicTutorial/Lab04_LambekCategoricalLogic.lean), formalizing `DeductiveCategory` and `CartesianClosed` from scratch in pure Lean 4 core, contrasting posetal `PropsCat`/`PropsCCC` against proof-relevant `TypesCat`/`TypesCCC`, and deriving abstract categorical diagonals, swaps, and global Modus Ponens.
+3. **Complete Supplementary Formalizations & Kernel-Verified Solutions (`OptionalLean/` & `Solutions/`):**
+   - Ten supplementary Lean 4 modules in [`OptionalLean/`](OptionalLean/) cover every remaining unit (Units 01–04, 06–10, and 12—including Pnueli LTL invariance induction in `Unit08_TemporalLogic.lean` and a proved No-Cloning resource-conservation metatheorem in `Unit12_LinearLogic.lean`), paired 1-to-1 with fourteen `sorry`-free solution modules in [`Solutions/`](Solutions/).

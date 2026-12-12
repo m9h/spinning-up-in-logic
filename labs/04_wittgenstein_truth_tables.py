@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Unit 04a (Week 5): Truth-Functional Valuations & Wittgenstein's Joint-Denial Operator
-Primary Text: Ludwig Wittgenstein, Tractatus Logico-Philosophicus (1921), Props 4.2-5.15
+Unit 04 (Week 5): Truth-Functional Valuations & Wittgenstein's Joint-Denial Operator
+Primary Text: Ludwig Wittgenstein, Tractatus Logico-Philosophicus (1921), Props 4.31, 4.442, 4.46-4.466, 5.15 & 5.502
 
 1. Constructs truth-functional matrices and classifies molecular formulas into:
      - Tautology (devoid of empirical content; true across all truth-possibilities, Prop. 4.46)
@@ -42,7 +42,7 @@ def classify_table(name: str, vars_: list[str], fn: Callable[..., bool]) -> None
 
 
 def main() -> None:
-    print("=== Unit 04a: Wittgenstein's Truth-Function Calculus (Tractatus 4.2-5.15) ===")
+    print("=== Unit 04: Wittgenstein's Truth-Function Calculus (Tractatus 4.31-5.502) ===")
 
     # 1. Law of Excluded Middle: p v ~p
     classify_table("p ∨ ¬p", ["p"], lambda p: p or (not p))
@@ -75,7 +75,7 @@ def main() -> None:
     print("\n=== Computational Complexity of Truth-Table Enumeration (2^n Valuations) ===")
     for n in [2, 10, 30, 100]:
         print(f"  {n:3d} atomic propositions -> 2^{n:<3d} = {2**n:,} valuation rows")
-    print("  Exponential growth motivates structural proof calculi such as Gentzen's Natural Deduction (Week 6).")
+    print("  Exponential growth motivates formal proof calculi such as Gentzen's Natural Deduction (Unit 05, Week 6).")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Unit 09 (Weeks 13-14): Belnap's Four-Valued Epistemic Logic (FDE) & Priest's Logic of Paradox
+Unit 10 (Weeks 12-13): Belnap's Four-Valued Epistemic Logic (FDE) & Priest's Logic of Paradox
 Primary Texts: Nuel Belnap, "How a Computer Should Think" (1977);
-               Graham Priest, "The Logic of Paradox" (1979)
+               Graham Priest, "The Logic of Paradox" (1979), §§I-IV
 
 Models Belnap's (1977) epistemic information system receiving asynchronous reports
 from independent sources:
@@ -70,7 +70,7 @@ def is_designated(x: B4) -> bool:
 
 
 def main() -> None:
-    print("=== Unit 09: Belnap's Four-Valued First-Degree Entailment (FDE) Model ===\n")
+    print("=== Unit 10: Belnap's Four-Valued First-Degree Entailment (FDE) Model ===\n")
     db: dict[str, B4] = {
         "reactor_cooling_nominal": B4.NONE,
         "grid_interconnect_active": B4.NONE,

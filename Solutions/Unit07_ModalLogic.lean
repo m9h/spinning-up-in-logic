@@ -1,12 +1,12 @@
-import OptionalLean.Unit08_ModalLogic
+import OptionalLean.Unit07_ModalLogic
 
 /-!
-# Reference Solutions — Unit 08: Modal Logic & Possible Worlds — Lewis, Marcus, & Kripke
+# Reference Solutions — Unit 07: Modal Logic & Possible Worlds — Lewis, Marcus & Kripke
 -/
 
-namespace Solutions.Unit08
+namespace Solutions.Unit07
 
-open _root_.Unit08
+open _root_.Unit07
 
 section NormalModalLogic
 
@@ -41,4 +41,4 @@ theorem barcan_constant_domain {α : Type} (P : α → ModalProp F) (w : F.World
 
 end NormalModalLogic
 
-end Solutions.Unit08
+end Solutions.Unit07

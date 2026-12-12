@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Unit 06 (Week 8): Future Contingents & Łukasiewicz's Three-Valued Matrix Logic (Ł3)
+Unit 09 (Week 11): Future Contingents & Łukasiewicz's Three-Valued Matrix Logic (Ł3)
 Primary Texts: Aristotle, De Interpretatione Ch. 9; Jan Łukasiewicz (1920 / 1922)
 
 Compares three-valued semantic valuations {1 (True), 1/2 (Indeterminate), 0 (False)} across:
@@ -49,7 +49,7 @@ def print_matrix(title: str, fn) -> None:
 
 
 def main() -> None:
-    print("=== Unit 06: Łukasiewicz's Three-Valued Logic (Ł3) vs. Kleene (K3) ===")
+    print("=== Unit 09: Łukasiewicz's Three-Valued Logic (Ł3) vs. Kleene (K3) ===")
     print_matrix("Łukasiewicz Implication (p →_Ł q = min(1, 1 - p + q)):", l_imp)
     print_matrix("Kleene Material Implication (¬p ∨ q):", k3_imp)
 

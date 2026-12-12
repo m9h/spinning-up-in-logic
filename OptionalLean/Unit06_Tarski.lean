@@ -1,5 +1,5 @@
 /-!
-# Unit 05 (Week 7): Syntax vs. Semantics — Alfred Tarski
+# Unit 06 (Week 7): Syntax, Semantics & Metatheory — Alfred Tarski
 
 Primary text:
 - Alfred Tarski, "The Semantic Conception of Truth and the Foundations of Semantics" (1944)
@@ -13,7 +13,7 @@ a Hilbert-style axiomatic calculus (`Prov`), and establish **Soundness**: every 
 derivable formula is semantically valid under all valuations.
 -/
 
-namespace Unit05
+namespace Unit06
 
 /-- Object-language formulas: variables, negation, and implication. -/
 inductive Form : Type where
@@ -47,22 +47,22 @@ theorem eval_mp (v : Nat → Bool) (φ ψ : Form)
   simp [eval] at h1
   cases hφ : eval v φ <;> simp_all
 
-/-- Exercise 5.1: Prove that Axiom K is semantically valid. -/
+/-- Exercise 6.1: Prove that Axiom K is semantically valid. -/
 theorem valid_axK (φ ψ : Form) : Valid (.imp φ (.imp ψ φ)) := by
   sorry
 
-/-- Exercise 5.2: Prove that Axiom S is semantically valid. -/
+/-- Exercise 6.2: Prove that Axiom S is semantically valid. -/
 theorem valid_axS (φ ψ χ : Form) :
     Valid (.imp (.imp φ (.imp ψ χ)) (.imp (.imp φ ψ) (.imp φ χ))) := by
   sorry
 
-/-- Exercise 5.3: Prove that Double Negation Elimination (`axDN`) is semantically valid. -/
+/-- Exercise 6.3: Prove that Double Negation Elimination (`axDN`) is semantically valid. -/
 theorem valid_axDN (φ : Form) : Valid (.imp (.neg (.neg φ)) φ) := by
   sorry
 
-/-- Exercise 5.4: **Soundness Theorem** (`⊢ φ → ⊨ φ`).
+/-- Exercise 6.4: **Soundness Theorem** (`⊢ φ → ⊨ φ`).
     If `Prov φ`, then `Valid φ`. -/
 theorem soundness {φ : Form} (h : Prov φ) : Valid φ := by
   sorry
 
-end Unit05
+end Unit06

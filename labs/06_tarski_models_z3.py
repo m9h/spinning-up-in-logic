@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Unit 05 (Week 7): Tarskian Semantics — Model Theory, Satisfaction & Countermodels in Z3
-Primary Text: Alfred Tarski, "The Semantic Conception of Truth and the Foundations of Semantics" (1944)
+Unit 06 (Week 7): Tarskian Semantics — Model Theory, Satisfaction & Countermodels in Z3
+Primary Text: Alfred Tarski, "The Semantic Conception of Truth and the Foundations of Semantics" (1944), §§3-4, 7-9
 
 Tarski distinguishes syntactic derivability (Gamma |- phi) from semantic consequence
 (Gamma |= phi: every structure M satisfying Gamma also satisfies phi).

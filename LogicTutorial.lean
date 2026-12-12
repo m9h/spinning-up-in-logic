@@ -1,3 +1,4 @@
 import LogicTutorial.Lab01_GentzenNaturalDeduction
 import LogicTutorial.Lab02_BrouwerHeytingIntuitionism
 import LogicTutorial.Lab03_CurryHowardProofsAsPrograms
+import LogicTutorial.Lab04_LambekCategoricalLogic

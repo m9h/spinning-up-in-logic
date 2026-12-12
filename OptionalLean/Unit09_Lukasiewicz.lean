@@ -1,5 +1,5 @@
 /-!
-# Unit 06 (Week 8): Many-Valued Logic & Future Contingents — Aristotle & Łukasiewicz
+# Unit 09 (Week 11): Many-Valued Logic & Future Contingents — Aristotle & Łukasiewicz
 
 Primary texts:
 - Aristotle, *De Interpretatione*, Ch. 9 ("Tomorrow's Sea-Battle")
@@ -10,7 +10,7 @@ value `U` (1/2, indeterminate/possible) alongside `T` (1) and `F` (0).
 We implement `L3` in Lean 4 and verify which classical laws survive and which fail.
 -/
 
-namespace Unit06
+namespace Unit09
 
 /-- Łukasiewicz's three truth values: True (1), Undetermined (1/2), False (0). -/
 inductive L3 : Type where
@@ -59,22 +59,22 @@ theorem lem_fails_at_U : lor .U (lneg .U) ≠ .T := by
 theorem self_imp_valid (p : L3) : limp p p = .T := by
   cases p <;> rfl
 
-/-- Exercise 6.1: Non-Contradiction (`¬(P ∧ ¬P)`) also fails to be `T` at `P = U`. -/
+/-- Exercise 9.1: Non-Contradiction (`¬(P ∧ ¬P)`) also fails to be `T` at `P = U`. -/
 theorem non_contradiction_fails_at_U : lneg (land .U (lneg .U)) ≠ .T := by
   sorry
 
-/-- Exercise 6.2: Double Negation (`¬¬P = P`) still holds in `L3`. -/
+/-- Exercise 9.2: Double Negation (`¬¬P = P`) still holds in `L3`. -/
 theorem l3_double_neg (p : L3) : lneg (lneg p) = p := by
   sorry
 
-/-- Exercise 6.3: Modus Ponens is valid in `L3`:
+/-- Exercise 9.3: Modus Ponens is valid in `L3`:
     if `p = .T` and `limp p q = .T`, then `q = .T`. -/
 theorem l3_modus_ponens (p q : L3) (hp : p = .T) (hpq : limp p q = .T) : q = .T := by
   sorry
 
-/-- Exercise 6.4: Show that Łukasiewicz's implication is *not* definable as `¬p ∨ q`
+/-- Exercise 9.4: Show that Łukasiewicz's implication is *not* definable as `¬p ∨ q`
     (find a counterexample `p, q : L3`). -/
 theorem limp_not_material : ∃ p q : L3, limp p q ≠ lor (lneg p) q := by
   sorry
 
-end Unit06
+end Unit09

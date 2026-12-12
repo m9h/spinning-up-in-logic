@@ -1,11 +1,19 @@
 /-!
-# Core Lean Lab 01 (Week 6): Gentzen's Natural Deduction in Lean 4
+# Core Lean Lab 01 (Unit 05, Week 6): Formal Proof Calculi — Gentzen's Natural Deduction
 
-Primary text:
-- Gerhard Gentzen, "Investigations into Logical Deduction" (1934), §§I–II
+Primary texts:
+- David Hilbert, "On the Infinite" (1925, selections on formalization)
+- Gerhard Gentzen, "Investigations into Logical Deduction" (1934), §I & §II.1–5
 
-Interactive formalization in Lean 4 commences in **Week 6**, where Lean's tactic calculus
-directly instantiates Gerhard Gentzen's 1934 systems of Natural Deduction (`NJ` and `NK`).
+Interactive mechanized formalization in Lean 4 commences in **Unit 05 (Week 6)**, where Lean's
+tactic calculus directly instantiates Gerhard Gentzen's 1934 systems of Natural Deduction
+(`NJ` and `NK`) and displays sequent-style proof states (`LJ`/`LK`).
+
+Structural note looking ahead:
+- Notice how hypothesis discharge (`imp_self : P → P`), deductive chaining (`syllogism_hypothetical`),
+  and currying (`curry_nd : (P ∧ Q → R) ↔ (P → Q → R)`) mirror categorical identity, morphism
+  composition, and exponential adjunction—structures we revisit in **Unit 12 (Linear Logic)**
+  and **Unit 14 (Lambek's Categorical Logic)**.
 
 ## Structure of the Lean Proof State (Infoview or `live.lean-lang.org`)
 Within a `by ...` tactic block, Lean displays a sequent-style proof state:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Unit 08 (Weeks 11-12): Modal Logic & Kripke Frame Correspondence (with Z3)
-Primary Texts: C.I. Lewis (1918) Ch. V §I; Ruth Barcan Marcus (1961); Saul Kripke (1963)
+Unit 07 (Weeks 8-9): Modal Logic & Kripke Frame Correspondence (with Z3)
+Primary Texts: C.I. Lewis (1918) Ch. V §I; Ruth Barcan Marcus (1961) pp. 303-313; Saul Kripke (1963)
 
 Interactive relational-graph environment: https://rkirsling.github.io/modallogic/
 
@@ -68,7 +68,7 @@ def find_kripke_countermodel(
 
 
 def main() -> None:
-    print("=== Unit 08: Kripke Relational Semantics & Modal Frame Correspondence ===")
+    print("=== Unit 07: Kripke Relational Semantics & Modal Frame Correspondence ===")
     print("Reference tool: Inspect synthesized relational frames at https://rkirsling.github.io/modallogic/")
 
     # 1. Axiom K: [](P -> Q) -> ([]P -> []Q)

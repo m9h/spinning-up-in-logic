@@ -1,5 +1,5 @@
 /-!
-# Unit 09 (Weeks 13–14): Paraconsistent Logic & Dialetheism — Belnap & Priest
+# Unit 10 (Weeks 12–13): Paraconsistent Logic & Dialetheism — Belnap & Priest
 
 Primary texts:
 - Nuel Belnap, "How a Computer Should Think" / "A Useful Four-Valued Logic" (1977)
@@ -10,7 +10,7 @@ Paraconsistent logics reject **Explosion** (*ex falso quodlibet*: `P ∧ ¬P ⊢
 2. Priest's 3-valued `LP` (`T`, `B`, `F`) treats `B` ("both true and false") as designated.
 -/
 
-namespace Unit09
+namespace Unit10
 
 section BelnapFDE
 
@@ -63,12 +63,12 @@ theorem belnap_explosion_fails :
     ∃ p q : Belnap4, bDesignated (bAnd p (bNeg p)) = true ∧ bDesignated q = false := by
   exact ⟨.Both, .F, rfl, rfl⟩
 
-/-- Exercise 9.1: Failure of Excluded Middle in Belnap4 (at `p = .None`). -/
+/-- Exercise 10.1: Failure of Excluded Middle in Belnap4 (at `p = .None`). -/
 theorem belnap_lem_fails :
     ∃ p : Belnap4, bDesignated (bOr p (bNeg p)) = false := by
   sorry
 
-/-- Exercise 9.2: Invalidity of Disjunctive Syllogism (`p ∨ q, ¬p ⊢ q`) in Belnap4. -/
+/-- Exercise 10.2: Invalidity of Disjunctive Syllogism (`p ∨ q, ¬p ⊢ q`) in Belnap4. -/
 theorem belnap_disjunctive_syllogism_fails :
     ∃ p q : Belnap4,
       bDesignated (bOr p q) = true ∧
@@ -111,11 +111,11 @@ def lpAnd : LP → LP → LP
   | _, .B => .B
   | .T, .T => .T
 
-/-- Exercise 9.3: In contrast to Belnap4, Excluded Middle (`p ∨ ¬p`) holds universally in Priest's LP. -/
+/-- Exercise 10.3: In contrast to Belnap4, Excluded Middle (`p ∨ ¬p`) holds universally in Priest's LP. -/
 theorem lp_lem_valid (p : LP) : lpDesignated (lpOr p (lpNeg p)) = true := by
   sorry
 
-/-- Exercise 9.4: Explosion still fails in Priest's LP (a dialetheia `p = .B` does not
+/-- Exercise 10.4: Explosion still fails in Priest's LP (a dialetheia `p = .B` does not
     make an arbitrary `q = .F` designated). -/
 theorem lp_explosion_fails :
     ∃ p q : LP, lpDesignated (lpAnd p (lpNeg p)) = true ∧ lpDesignated q = false := by
@@ -123,4 +123,4 @@ theorem lp_explosion_fails :
 
 end PriestLP
 
-end Unit09
+end Unit10

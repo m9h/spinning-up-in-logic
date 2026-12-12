@@ -1,12 +1,12 @@
-import OptionalLean.Unit09_BelnapPriest
+import OptionalLean.Unit10_BelnapPriest
 
 /-!
-# Reference Solutions — Unit 09: Paraconsistent Logic & Dialetheism — Belnap & Priest
+# Reference Solutions — Unit 10: Paraconsistent Logic & Dialetheism — Belnap & Priest
 -/
 
-namespace Solutions.Unit09
+namespace Solutions.Unit10
 
-open _root_.Unit09
+open _root_.Unit10
 
 theorem belnap_lem_fails :
     ∃ p : Belnap4, bDesignated (bOr p (bNeg p)) = false := by
@@ -26,4 +26,4 @@ theorem lp_explosion_fails :
     ∃ p q : LP, lpDesignated (lpAnd p (lpNeg p)) = true ∧ lpDesignated q = false := by
   exact ⟨.B, .F, rfl, rfl⟩
 
-end Solutions.Unit09
+end Solutions.Unit10

@@ -1,12 +1,12 @@
-import OptionalLean.Unit05_Tarski
+import OptionalLean.Unit06_Tarski
 
 /-!
-# Reference Solutions — Unit 05: Syntax vs. Semantics — Alfred Tarski
+# Reference Solutions — Unit 06: Syntax, Semantics & Metatheory — Alfred Tarski
 -/
 
-namespace Solutions.Unit05
+namespace Solutions.Unit06
 
-open _root_.Unit05
+open _root_.Unit06
 
 theorem valid_axK (φ ψ : Form) : Valid (.imp φ (.imp ψ φ)) := by
   intro v
@@ -33,4 +33,4 @@ theorem soundness {φ : Form} (h : Prov φ) : Valid φ := by
     intro v
     exact eval_mp v _ _ (ih1 v) (ih2 v)
 
-end Solutions.Unit05
+end Solutions.Unit06

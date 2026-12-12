@@ -1,7 +1,10 @@
 import OptionalLean.Unit01_AristotleStoics
 import OptionalLean.Unit02_Boole
 import OptionalLean.Unit03_Frege
-import OptionalLean.Unit05_Tarski
-import OptionalLean.Unit06_Lukasiewicz
-import OptionalLean.Unit08_ModalLogic
-import OptionalLean.Unit09_BelnapPriest
+import OptionalLean.Unit04_Wittgenstein
+import OptionalLean.Unit06_Tarski
+import OptionalLean.Unit07_ModalLogic
+import OptionalLean.Unit08_TemporalLogic
+import OptionalLean.Unit09_Lukasiewicz
+import OptionalLean.Unit10_BelnapPriest
+import OptionalLean.Unit12_LinearLogic

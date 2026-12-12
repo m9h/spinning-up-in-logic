@@ -1,8 +1,8 @@
 /-!
-# Reference Solutions — Unit 04: Truth Tables & Natural Deduction — Wittgenstein & Gentzen
+# Reference Solutions — Unit 05: Formal Proof Calculi — Gentzen's Natural Deduction
 -/
 
-namespace Solutions.Unit04
+namespace Solutions.Unit05
 
 variable (P Q R : Prop)
 
@@ -48,4 +48,4 @@ theorem peirce_law : ((P → Q) → P) → P := by
   exfalso
   exact hnp hp
 
-end Solutions.Unit04
+end Solutions.Unit05

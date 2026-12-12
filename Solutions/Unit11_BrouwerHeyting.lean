@@ -1,8 +1,8 @@
 /-!
-# Reference Solutions — Unit 07: Intuitionistic / Constructive Logic — Brouwer & Heyting
+# Reference Solutions — Unit 11: Intuitionistic / Constructive Logic — Brouwer & Heyting
 -/
 
-namespace Solutions.Unit07
+namespace Solutions.Unit11
 
 variable (P Q : Prop)
 
@@ -46,4 +46,4 @@ theorem lem_iff_dne :
     left
     exact hA
 
-end Solutions.Unit07
+end Solutions.Unit11
