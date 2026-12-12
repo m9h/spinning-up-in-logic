@@ -1,28 +1,28 @@
 /-!
-# Core Lean Lab 02 (Weeks 9–10): Intuitionistic / Constructive Logic — Brouwer & Heyting
+# Core Lean Lab 02 (Weeks 9–10): Intuitionistic & Constructive Logic — Brouwer & Heyting
 
 Primary texts:
 - L.E.J. Brouwer, "Intuitionism and Formalism" (1912/1913)
 - Arend Heyting, *Intuitionism: An Introduction* (1956), Ch. I ("Disputation") & Ch. VII
 
-Lean 4's core logic IS intuitionistic (constructive) logic!
-In this file we do **not** use `Classical.em` or `Classical.byContradiction`.
-Every theorem below must be proved constructively.
+Lean 4's foundational type theory implements intuitionistic (constructive) logic.
+Accordingly, this module excludes classical axioms (`Classical.em` and `Classical.byContradiction`);
+all theorems below are established strictly within the constructive kernel.
 -/
 
 namespace Unit07
 
 variable (P Q : Prop)
 
-/-- Worked Example: Triple-negation collapse (`¬¬¬P → ¬P`) IS constructively valid! -/
+/-- Worked Example: Triple-negation reduction (`¬¬¬P → ¬P`) is constructively derivable. -/
 theorem triple_neg_collapse : ¬¬¬ P → ¬ P := by
   intro hnnnp hp
   apply hnnnp
   intro hnp
   exact hnp hp
 
-/-- Worked Example: Even though we cannot prove `P ∨ ¬P` constructively,
-    we CAN prove its double negation `¬¬(P ∨ ¬P)`! (Glivenko's Theorem in action.) -/
+/-- Worked Example: Although `P ∨ ¬P` is not constructively valid, its double negation
+    `¬¬(P ∨ ¬P)` is intuitionistically provable (an instance of Glivenko's Theorem). -/
 theorem not_not_em : ¬¬ (P ∨ ¬ P) := by
   intro h
   apply h

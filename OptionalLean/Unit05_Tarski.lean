@@ -4,13 +4,13 @@
 Primary text:
 - Alfred Tarski, "The Semantic Conception of Truth and the Foundations of Semantics" (1944)
 
-Tarski draws the sharp line between:
-- **Syntax / Provability** (`⊢ φ`): manipulating formulas by formal rules.
-- **Semantics / Truth** (`v ⊨ φ`): evaluating formulas in a model/valuation.
+Tarski establishes a rigorous metatheoretic distinction between:
+- **Syntactic Derivability** (`⊢ φ`): formal deduction via rules of inference.
+- **Semantic Consequence** (`v ⊨ φ`): truth preservation across interpretations/valuations.
 
-Below we build a tiny propositional object language (`Form`), a Tarskian valuation (`eval`),
-a tiny axiomatic proof system (`Prov`), and prove **Soundness**: every provable formula is
-true in every valuation.
+Below we define an inductive propositional object language (`Form`), a Tarskian valuation (`eval`),
+a Hilbert-style axiomatic calculus (`Prov`), and establish **Soundness**: every syntactically
+derivable formula is semantically valid under all valuations.
 -/
 
 namespace Unit05

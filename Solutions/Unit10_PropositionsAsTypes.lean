@@ -1,5 +1,5 @@
 /-!
-# Reference Solutions — Unit 10: Capstone — Proofs Are Programs (Curry-Howard)
+# Reference Solutions — Unit 10: Capstone — Propositions as Types (Curry–Howard)
 -/
 
 namespace Solutions.Unit10

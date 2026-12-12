@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-Unit 08 (Weeks 11-12): Modal Logic & Kripke Possible Worlds Explorer (with Z3)
-Primary Texts: C.I. Lewis (1918) Ch. V; Ruth Barcan Marcus (1961); Saul Kripke (1963)
+Unit 08 (Weeks 11-12): Modal Logic & Kripke Frame Correspondence (with Z3)
+Primary Texts: C.I. Lewis (1918) Ch. V §I; Ruth Barcan Marcus (1961); Saul Kripke (1963)
 
-Visual companion: Ross Kirsling's Modal Logic Playground -> https://rkirsling.github.io/modallogic/
+Interactive relational-graph environment: https://rkirsling.github.io/modallogic/
 
-Here we use Z3 to search for Kripke countermodels (W, R, V) of specified sizes.
-The examples illustrate these general results:
-  1. Axiom K:  [](P -> Q) -> ([]P -> []Q) holds on ALL Kripke frames.
-  2. Axiom T:  []P -> P fails without Reflexivity (and holds with it!).
-  3. Axiom 4:  []P -> [][]P fails without Transitivity (and holds with it!).
-  4. Axiom B:  P -> []<>P fails without Symmetry (and holds with it!).
+Utilizes Z3 to search bounded finite relational frames for Kripke countermodels (W, R, V),
+illustrating classical modal correspondence results:
+  1. Distribution Axiom K:  [](P -> Q) -> ([]P -> []Q) holds on all Kripke frames.
+  2. Axiom T:               []P -> P fails on non-reflexive frames and holds under reflexivity.
+  3. Axiom 4:               []P -> [][]P fails on non-transitive frames and holds under transitivity.
+  4. Axiom B:               P -> []<>P fails on asymmetric frames and holds under symmetry.
 """
 
 import z3
@@ -46,9 +46,9 @@ def find_kripke_countermodel(
     print(f"\n--- {name} ---")
     result = s.check()
     if result == z3.unsat:
-        print(f"  No countermodel at frame size {num_worlds}.")
+        print(f"  UNSATISFIABLE at frame cardinality {num_worlds} (no countermodel of size {num_worlds}).")
     elif result == z3.unknown:
-        print(f"  Search inconclusive: {s.reason_unknown()}")
+        print(f"  Solver returned unknown: {s.reason_unknown()}")
     else:
         m = s.model()
         edges = [
@@ -62,14 +62,14 @@ def find_kripke_countermodel(
             for u in worlds
             if z3.is_true(m.evaluate(P(z3.IntVal(u)), model_completion=True))
         ]
-        print(f"  COUNTERMODEL FOUND (frame size {num_worlds}, at w0):")
-        print(f"    Accessibility R : {edges if edges else '(no arrows!)'}")
-        print(f"    Worlds where P  : {p_true if p_true else '(nowhere!)'}")
+        print(f"  COUNTERMODEL SYNTHESIZED (frame cardinality {num_worlds}, evaluated at w0):")
+        print(f"    Accessibility relation R : {edges if edges else '∅ (empty relation)'}")
+        print(f"    Valuation V(P)           : {p_true if p_true else '∅ (empty extension)'}")
 
 
 def main() -> None:
-    print("=== Unit 08: Kripke Possible-Worlds Semantics & Frame Correspondence ===")
-    print("Tip: Draw each countermodel below at https://rkirsling.github.io/modallogic/")
+    print("=== Unit 08: Kripke Relational Semantics & Modal Frame Correspondence ===")
+    print("Reference tool: Inspect synthesized relational frames at https://rkirsling.github.io/modallogic/")
 
     # 1. Axiom K: [](P -> Q) -> ([]P -> []Q)
     find_kripke_countermodel(

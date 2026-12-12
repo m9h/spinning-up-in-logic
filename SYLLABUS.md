@@ -1,186 +1,187 @@
-# Full 15-Week Syllabus: Reading Notes, Seminar Questions & Practicum
+# 15-Week Academic Syllabus: Primary Readings, Theoretical Commentary & Practica
 
-Each week is structured as a **90-minute primary-source seminar** (primary text + chalkboard) followed by a **60-minute computational practicum** using the tool best suited to that era's logical machinery—building from Python finite-set & SAT/SMT solvers (`cadical`, `z3`) in Weeks 1–5 up to a focused **3-lab Core Lean 4 arc** in Weeks 6, 9–10, and 15.
+Each weekly unit comprises a **90-minute primary-source theoretical session** (textual analysis and formal derivation) followed by a **60-minute computational practicum** utilizing automated or interactive reasoning tools suited to the formalism of that period—progressing from finite-domain evaluation and SAT/SMT decision procedures (`cadical`, `z3`) in Weeks 1–5 to a **three-part Core Lean 4 sequence** in Weeks 6, 9–10, and 15.
 
 ---
 
-## Part I: The Birth of Classical Symbolic Logic (Weeks 1–7)
+## Part I: Foundations of Classical Symbolic Logic (Weeks 1–7)
 
-### Week 1 (Unit 01): Ancient Foundations — Aristotle & The Stoics
+### Week 1 (Unit 01): Ancient Formal Paradigms — Aristotelian Syllogistic & Stoic Dialectic
 - **Primary Texts:**
-  - Aristotle, *Prior Analytics*, Book I, Ch. 1–2 & 4–6 (save Ch. 3 on modal syllogisms for Week 11).
+  - Aristotle, *Prior Analytics*, Book I, Ch. 1–2 & 4–6 (deferring Ch. 3 on modal syllogisms to Week 11).
   - Sextus Empiricus, *Outlines of Pyrrhonism*, Book II, §§134–167 (Chrysippus's five indemonstrables).
-- **Companion Manual:** *Theorem Proving in Lean 4* (optional preview; Lean setup is in Week 6).
-- **Reading Notes:**
-  - Notice the fundamental structural divide: Aristotle's logic is a logic of **terms** ("Every $A$ is $B$", "Some $A$ is $B$") bound together by a middle term. The Stoics' logic is a logic of **propositions** ("If the first, then the second; the first; therefore the second").
-  - Aristotle takes *Barbara* (`All B are C`, `All A are B` $\vdash$ `All A are C`) as a "perfect" syllogism needing no further proof. Chrysippus takes five propositional rules (Modus Ponens, Modus Tollens, negated conjunction, Disjunctive Syllogism I & II) as *indemonstrable* axioms.
-- **Seminar Questions:**
-  1. Can every Stoic indemonstrable be translated into an Aristotelian syllogism, or vice versa? Where does each system run out of expressive power?
-  2. Why does Sextus Empiricus (a Skeptic!) preserve Stoic logic so carefully—and what is his objection to *valid* vs. *sound* ("true") arguments?
-  3. In what sense is a "perfect" syllogism self-evident, and why do we need *reduction* of imperfect syllogisms at all?
-- **Chalkboard & Computational Practicum ([`labs/01_aristotle_syllogisms.py`](labs/01_aristotle_syllogisms.py)):**
-  - Run `python3 labs/01_aristotle_syllogisms.py` to compare Barbara and Darapti by hand, then inspect the 256 moods in the traditional four-figure scheme (`AAA-1` through `OOO-4`) and compare the **15 unconditionally valid moods** against the **9 existential-import moods** (*Barbari*, *Darapti*, *Celaront*) that require non-empty Aristotelian terms.
-  - *Optional Lean bonus:* [`OptionalLean/Unit01_AristotleStoics.lean`](OptionalLean/Unit01_AristotleStoics.lean).
+- **Reference Text:** *Theorem Proving in Lean 4* (optional preliminary overview; formal Lean 4 setup commences in Week 6).
+- **Theoretical Commentary:**
+  - Ancient logic exhibits a foundational bifurcation: Aristotle formulates a logic of **categorical terms** ("Every $A$ is $B$", "Some $A$ is $B$") mediated by a middle term, whereas the Stoics formulate a logic of **propositional connectives** ("If the first, then the second; the first; therefore the second").
+  - Aristotle designates first-figure moods such as *Barbara* (`All B are C`, `All A are B` $\vdash$ `All A are C`) as "complete" (*teleios*, traditionally "perfect") syllogisms requiring no external demonstration, reducing second- and third-figure moods to the first via conversion and *reductio ad impossibile*. Chrysippus analogously posits five propositional inference schemata (Modus Ponens, Modus Tollens, negated conjunction, and two forms of Disjunctive Syllogism) as *indemonstrable* axioms.
+- **Analytical Discussion Questions:**
+  1. Can every Stoic indemonstrable schema be faithfully represented as an Aristotelian categorical syllogism, or conversely? What are the expressive boundaries of each formalism?
+  2. Why does Sextus Empiricus, writing from a Pyrrhonian skeptical standpoint, preserve Stoic proof theory in such technical detail, and how does his critique distinguish formal *validity* from epistemic *soundness* (demonstrative non-circularity)?
+  3. On what epistemic or semantic grounds are first-figure syllogisms classified as complete, and what metatheoretic role does reduction of incomplete moods play in Aristotle's system?
+- **Formal Derivation & Computational Practicum ([`labs/01_aristotle_syllogisms.py`](labs/01_aristotle_syllogisms.py)):**
+  - Compare *Barbara* and *Darapti* analytically under empty versus non-empty term extensions, then execute `python3 labs/01_aristotle_syllogisms.py` to evaluate all 256 categorical moods in the traditional four-figure classification (`AAA-1` through `OOO-4`), contrasting the **15 moods valid when empty term extensions are permitted** against the **9 additional existential-import moods** (*Barbari*, *Darapti*, *Celaront*, etc.) requiring non-empty extensions.
+  - *Supplementary Lean formalization:* [`OptionalLean/Unit01_AristotleStoics.lean`](OptionalLean/Unit01_AristotleStoics.lean).
 
 ---
 
-### Week 2 (Unit 02): Algebraizing Thought — George Boole
+### Week 2 (Unit 02): The Algebra of Logic — George Boole
 - **Primary Text:** George Boole, *An Investigation of the Laws of Thought* (1854), Ch. II–III *(optional: Ch. I introductory essay)*.
-- **Companion Manual:** *Logic and Mechanized Reasoning* (Ch. 1–2).
-- **Reading Notes:**
-  - Boole treats elective symbols $x, y$ as operators selecting classes from a universe $1$ (with $0$ as Nothing). Conjunction is multiplication ($xy$); exclusive disjunction is addition ($x + y$ when disjoint).
-  - The philosophical bombshell is **Idempotence**: $x^2 = x$ ("white things that are white are white"). Boole observes that $x(1 - x) = 0$ is literally Aristotle's Law of Non-Contradiction—and that ordinary arithmetic fails $x^2 = x$ except for $0$ and $1$!
-- **Seminar Questions:**
-  1. What does Boole mean by calling logic "the mathematics of the human intellect" rather than the science of being?
-  2. Why does $x^2 = x$ force the algebra of thought to collapse onto $\{0, 1\}$?
-  3. Boole uses *exclusive* or ($x + y$ only when $xy = 0$). What breaks in his algebra if we use *inclusive* or?
-- **Chalkboard & Computational Practicum ([`labs/02_boole_and_sat.py`](labs/02_boole_and_sat.py)):**
-  - Run `python3 labs/02_boole_and_sat.py` to see Boole's idempotence equation ($x^2 = x$) force values onto $\{0, 1\}$, then compile a Boole-style class elimination puzzle into DIMACS CNF and solve it with the **CaDiCaL** CDCL SAT solver.
-  - *Optional Lean bonus:* [`OptionalLean/Unit02_Boole.lean`](OptionalLean/Unit02_Boole.lean) (includes Lean 4.35 `bv_decide` + CaDiCaL).
+- **Reference Text:** *Logic and Mechanized Reasoning*, Ch. 1–2.
+- **Theoretical Commentary:**
+  - Boole interprets "elective symbols" $x, y$ as selection operators partitioning classes from a discourse universe $1$ (with $0$ denoting the empty class). Intersection is represented by multiplication ($xy$), and disjoint union by addition ($x + y$, defined strictly when $xy = 0$).
+  - The defining algebraic axiom of Boole's calculus is **idempotence**: $x^2 = x$ (selecting items possessing attribute $x$ twice yields the identical class). From $x^2 = x$, Boole derives $x(1 - x) = 0$ as an algebraic formulation of Aristotle's Principle of Non-Contradiction, observing that the laws of ordinary quantitative algebra hold for elective symbols precisely when restricted to the two idempotent roots $\{0, 1\}$.
+- **Analytical Discussion Questions:**
+  1. What philosophical shift is entailed when Boole characterizes logic as an algebraic calculus of mental operations rather than an Aristotelian ontology of substance and predication?
+  2. Why does imposing the idempotence law $x^2 = x$ upon standard ring operations restrict numerical interpretations exclusively to $\{0, 1\}$?
+  3. Boole formulates addition as *exclusive* union ($x + y$ partially defined on disjoint classes where $xy = 0$). How does transitioning to modern *inclusive* Boolean disjunction alter the algebraic identities (such as cancellation and subtraction)?
+- **Formal Derivation & Computational Practicum ([`labs/02_boole_and_sat.py`](labs/02_boole_and_sat.py)):**
+  - Execute `python3 labs/02_boole_and_sat.py` to verify Boole's idempotence constraint ($x^2 = x$) and encode a Boolean class-elimination inference into DIMACS conjunctive normal form (CNF) for automated resolution via the **CaDiCaL** CDCL SAT solver.
+  - *Supplementary Lean formalization:* [`OptionalLean/Unit02_Boole.lean`](OptionalLean/Unit02_Boole.lean) (incorporating Lean 4.35 `bv_decide` verification via CaDiCaL).
 
 ---
 
-### Weeks 3–4 (Unit 03): Quantifiers & Function-Argument Structure — Gottlob Frege
+### Weeks 3–4 (Unit 03): Polyadic Quantification & Sense/Reference — Gottlob Frege
 - **Primary Texts:**
   - **Week 3:** Gottlob Frege, *Begriffsschrift* (1879), Preface & Part I (§§1–12).
-  - **Week 4:** Gottlob Frege, "On Sense and Reference" (*Über Sinn und Bedeutung*, 1892) (optional: *Begriffsschrift* §§13–22 and §§23–31 on the ancestral).
-- **Companion Manual:** *Logic and Mechanized Reasoning* (first-order logic sections; *Theorem Proving in Lean 4*, Ch. 4 is optional preview).
-- **Reading Notes:**
-  - **Week 3:** Frege's masterstroke is replacing subject-predicate grammar ("Socrates is mortal") with mathematical **function-argument** structure ($\text{Mortal}(\text{Socrates})$). This immediately unlocks *multiple generality* ($\forall x \exists y \, R(x, y)$ vs. $\exists y \forall x \, R(x, y)$)—something neither Aristotle nor Boole could express cleanly.
-  - **Week 4:** Why does "$a = b$" carry cognitive value while "$a = a$" is trivial? Frege splits meaning into *Sinn* (Sense: mode of presentation) and *Bedeutung* (Reference: the object itself)—and argues that the *Bedeutung* of a whole declarative sentence is its **Truth Value** (the True or the False).
-- **Seminar Questions:**
-  1. Why did Frege invent a two-dimensional notation instead of using linear strings, and what did he think ordinary language hides?
-  2. How does Frege's distinction between *judgeable content* (`— A`) and *judgment* (`⊢ A`) anticipate the modern distinction between a formula and an asserted theorem?
-  3. If the *Bedeutung* of a sentence is just the True or the False, why don't all true sentences mean the same thing?
-- **Chalkboard & Computational Practicum ([`labs/03_frege_quantifiers_z3.py`](labs/03_frege_quantifiers_z3.py)):**
-  - Week 3 chalkboard: draw 3 propositions in Frege's 2D tree notation, then translate them into modern $\forall / \exists$ formulas.
-  - Run `python3 labs/03_frege_quantifiers_z3.py` using **Z3** (and optional **Vampire** TPTP) to test quantifier-order asymmetries (`∃y ∀x` vs. `∀x ∃y`), check extensional substitution. Discuss substitution in belief reports from *Sense and Reference* separately. The Barber puzzle is optional.
-  - *Optional Lean bonus:* [`OptionalLean/Unit03_Frege.lean`](OptionalLean/Unit03_Frege.lean).
+  - **Week 4:** Gottlob Frege, "On Sense and Reference" (*Über Sinn und Bedeutung*, 1892) *(optional extensions: Begriffsschrift §§13–22 and §§23–31 on the ancestral of a relation)*.
+- **Reference Text:** *Logic and Mechanized Reasoning* (first-order logic sections; *Theorem Proving in Lean 4*, Ch. 4 as optional preview).
+- **Theoretical Commentary:**
+  - **Week 3:** Frege replaces traditional subject–predicate decomposition ("Socrates is mortal") with mathematical **function–argument** structure ($\text{Mortal}(\text{Socrates})$) and relational predicates $R(x, y)$. Coupled with variable-binding quantifiers, this syntax resolves the problem of *multiple generality*—distinguishing $\forall x \exists y \, R(x, y)$ from $\exists y \forall x \, R(x, y)$—which defied systematic representation in Aristotelian and Boolean calculi.
+  - **Week 4:** Addressing why identity statements of the form "$a = b$" convey substantive epistemic content whereas "$a = a$" is analytic, Frege distinguishes a sign's *Sinn* (sense, or mode of presentation) from its *Bedeutung* (referent). Extending compositionality to whole declarative sentences, Frege argues that a sentence's *Bedeutung* is its **truth-value** (the True or the False), while its *Sinn* is the objective **thought** (*Gedanke*) it expresses.
+- **Analytical Discussion Questions:**
+  1. What structural ambiguities of vernacular language motivated Frege to design a two-dimensional spatial ideography rather than adopting linear algebraic notation?
+  2. How does Frege's formal distinction between the content stroke (`— A`, unasserted judgeable content) and the judgment stroke (`⊢ A`, act of assertion) anticipate modern distinctions between well-formed formulas and derivable sequents?
+  3. Under Frege's thesis that all true declarative sentences share an identical *Bedeutung* (the True), how does the distinction between *Sinn* and *Bedeutung* account for failures of *salva veritate* substitution within propositional attitude reports?
+- **Formal Derivation & Computational Practicum ([`labs/03_frege_quantifiers_z3.py`](labs/03_frege_quantifiers_z3.py)):**
+  - Week 3 formal exercise: transcribe three nested relational propositions into Frege's two-dimensional *Begriffsschrift* diagrams and translate them into contemporary first-order logic ($\forall, \exists$).
+  - Execute `python3 labs/03_frege_quantifiers_z3.py` using **Z3** (and optional **Vampire** TPTP first-order refutation) to evaluate quantifier-alternation asymmetries ($\exists y \forall x$ versus $\forall x \exists y$) and verify extensional identity substitution, examining propositional attitude substitution from *Sense and Reference* analytically (with Russell's Barber diagonalization included as a supplementary exercise).
+  - *Supplementary Lean formalization:* [`OptionalLean/Unit03_Frege.lean`](OptionalLean/Unit03_Frege.lean).
 
 ---
 
-### Weeks 5–6 (Unit 04): Truth Tables & Natural Deduction — Wittgenstein & Gentzen
+### Weeks 5–6 (Unit 04): Truth-Functional Analysis & Natural Deduction — Wittgenstein & Gentzen
 - **Primary Texts:**
-  - **Week 5 (first half):** Ludwig Wittgenstein, *Tractatus Logico-Philosophicus* (1921), Props 4.31, 4.442, 4.46–4.466, and 5.15 *(optional: 5.502 on the N-operator)*.
-  - **Week 5 (second half) & Week 6:** Gerhard Gentzen, "Investigations into Logical Deduction" (1934), §I and §II.1–5 (`NJ` and `NK`; *optional: Hilbert-equivalence remarks*).
-- **Companion Manual:** *Theorem Proving in Lean 4*, Ch. 3 ("Propositions and Proofs").
-- **Reading Notes:**
-  - **Wittgenstein:** A tautology ($P \lor \neg P$) is true in every row of the truth table—and therefore "says nothing" about the world (it has zero empirical content). Contradictions say nothing for the opposite reason.
-  - **Gentzen:** Frege and Russell built *axiomatic* systems (Hilbert-style) where proving $P \to P$ takes five clever substitutions. Gentzen noticed that mathematicians actually reason by *assuming* $P$ temporarily, deriving $Q$, and concluding $P \to Q$ ($\to$-Introduction). Every connective gets a **Introduction** rule (how to build it) and an **Elimination** rule (how to use it).
-- **Seminar Questions:**
-  1. If tautologies "say nothing" (*Tractatus* 4.461), in what sense is logic informative at all?
-  2. Why does Gentzen say the Introduction rules *define* the meaning of the logical constants, while the Elimination rules are consequences of them?
-  3. Look at Gentzen's two systems: `NJ` (intuitionistic) and `NK` (classical). What *single* rule separates them?
-- **Chalkboard & Computational Practicum:**
-  - **Week 5 (Wittgenstein — [`labs/04a_wittgenstein_truth_tables.py`](labs/04a_wittgenstein_truth_tables.py)):** Generate *Tractatus* truth tables, logical probabilities (5.15), and `N(...)` definitions (5.502)—and watch the $2^n$ row count explode at $n = 100$.
-  - **Week 6 (Gentzen — INTRO TO LEAN 4, [`LogicTutorial/Lab01_GentzenNaturalDeduction.lean`](LogicTutorial/Lab01_GentzenNaturalDeduction.lean)):** Spend 10 minutes wiring visual Gentzen proof blocks in [The Incredible Proof Machine](https://incredible.pm/), then open **Core Lean Lab 01** (locally or at [live.lean-lang.org](https://live.lean-lang.org/)) to map Gentzen's Intro/Elim rules directly onto `intro`, `apply`, `constructor`, `cases`, `exfalso`, and `Classical.byContradiction`.
+  - **Week 5 (first half):** Ludwig Wittgenstein, *Tractatus Logico-Philosophicus* (1921), Props 4.31, 4.442, 4.46–4.466, and 5.15 *(optional: 5.502 on the joint-denial operator `N`)*.
+  - **Week 5 (second half) & Week 6:** Gerhard Gentzen, "Investigations into Logical Deduction" (1934), §I and §II.1–5 (`NJ` and `NK`; *optional: remarks on equivalence with Hilbert-style calculi*).
+- **Reference Text:** *Theorem Proving in Lean 4*, Ch. 3 ("Propositions and Proofs").
+- **Theoretical Commentary:**
+  - **Wittgenstein:** In the *Tractatus*, every molecular proposition is a truth-function of elementary propositions. A tautology (such as $P \lor \neg P$) evaluates to true across all truth-possibilities; precisely because it excludes no possible configuration of states of affairs, it lacks empirical sense (*sinnlos*, though not *unsinnig*) and "says nothing" about the contingent world.
+  - **Gentzen:** Whereas Frege, Russell, and Hilbert constructed *axiomatic* calculi requiring intricate axiom instantiations even to establish $P \to P$, Gentzen observed that mathematical proofs proceed through hypothetical reasoning: temporarily discharging an assumption $P$ after deriving $Q$ to conclude $P \to Q$ ($\to$-Introduction). Gentzen systematizes deduction into paired **Introduction** rules (specifying canonical verification conditions for each connective) and **Elimination** rules (specifying licit consequences derivable from them).
+- **Analytical Discussion Questions:**
+  1. If logical tautologies are devoid of empirical content (*Tractatus* 4.461), how does Wittgenstein account for the utility of logical transformation in mathematics and science?
+  2. In what sense do Gentzen's Introduction rules constitute operational *definitions* of the logical connectives, with the corresponding Elimination rules uniquely justified by harmony with those introductions?
+  3. Comparing Gentzen's intuitionistic calculus `NJ` and classical calculus `NK`, which specific inferential principle differentiates classical from constructive derivability?
+- **Formal Derivation & Computational Practicum:**
+  - **Week 5 (Wittgenstein — [`labs/04a_wittgenstein_truth_tables.py`](labs/04a_wittgenstein_truth_tables.py)):** Compute truth-functional classifications, *Tractatus* logical probability measures (Prop. 5.15), and uniform definitions via Wittgenstein's joint-denial operator `N(...)` (Prop. 5.502), while examining the $2^n$ exponential scaling of truth-table evaluation.
+  - **Week 6 (Gentzen — Core Lean 4 Practicum I, [`LogicTutorial/Lab01_GentzenNaturalDeduction.lean`](LogicTutorial/Lab01_GentzenNaturalDeduction.lean)):** Construct visual natural-deduction derivations in [The Incredible Proof Machine](https://incredible.pm/), then complete **Core Lean Lab 01** (locally or via [live.lean-lang.org](https://live.lean-lang.org/)), mapping Gentzen's Introduction and Elimination rules onto Lean 4's `intro`, `apply`, `constructor`, `cases`, `exfalso`, and `Classical.byContradiction`.
 
 ---
 
-### Week 7 (Unit 05): Syntax vs. Semantics — Alfred Tarski
-- **Primary Text:** Alfred Tarski, "The Semantic Conception of Truth and the Foundations of Semantics" (1944), §§3–4 and 7–9. *(Optional deeper reading: "The Concept of Truth in Formalized Languages", 1933, Intro & §1.)*
-- **Companion Manual:** *Logic and Mechanized Reasoning*, Ch. 3–4 (syntax vs. valuation semantics).
-- **Reading Notes:**
-  - Tarski distinguishes **object language** (the formal language we are studying) from **metalanguage** (the richer language in which we talk *about* it).
-  - **Convention T:** `"Snow is white" is true iff snow is white.` This gives us the split between **syntactic provability** ($\Gamma \vdash \varphi$, manipulating symbols by Gentzen's rules) and **semantic truth** ($\Gamma \models \varphi$, holding in every model/valuation).
-- **Seminar Questions:**
-  1. Why does Tarski insist that "true" cannot be defined inside a *semantically closed* language like English without generating the Liar Paradox?
-  2. Is Tarski's Convention T a *philosophical theory* of truth (correspondence, coherence, deflationism), or is it neutral among them?
-  3. What is the difference between a sentence being *provable* ($\vdash \varphi$) and being *true in a model* ($\mathcal{M} \models \varphi$)?
-- **Chalkboard & Computational Practicum ([`labs/05_tarski_models_z3.py`](labs/05_tarski_models_z3.py)):**
-  - Run `python3 labs/05_tarski_models_z3.py` to use **Z3** as a finite Tarskian model/countermodel synthesizer—automatically constructing a 3-element non-commutative monoid Cayley table $\mathcal{M}$ that proves commutativity is unprovable from the monoid axioms.
-  - *Optional Lean bonus:* [`OptionalLean/Unit05_Tarski.lean`](OptionalLean/Unit05_Tarski.lean) (proving Soundness $\vdash \varphi \implies \models \varphi$).
+### Week 7 (Unit 05): Syntax, Semantics & Metatheory — Alfred Tarski
+- **Primary Text:** Alfred Tarski, "The Semantic Conception of Truth and the Foundations of Semantics" (1944), §§3–4 and 7–9. *(Supplementary technical reading: "The Concept of Truth in Formalized Languages", 1933, Introduction & §1.)*
+- **Reference Text:** *Logic and Mechanized Reasoning*, Ch. 3–4 (propositional and first-order syntax versus valuation semantics).
+- **Theoretical Commentary:**
+  - Tarski resolves semantic antinomies by enforcing a strict stratification between the **object language** (the formal language under investigation) and the **metalanguage** (the expressively richer language in which truth and satisfaction for the object language are defined).
+  - **Convention T** stipulates that any materially adequate definition of truth for an object language must entail all biconditionals of the form: *"$X$ is true if and only if $p$"*, where $X$ is a metalinguistic structural-descriptive name of the sentence $p$. This framework establishes the foundational metatheoretic distinction between **syntactic derivability** ($\Gamma \vdash \varphi$, proof-theoretic deduction) and **semantic consequence** ($\Gamma \models \varphi$, truth preservation across all models/interpretations $\mathcal{M}$).
+- **Analytical Discussion Questions:**
+  1. Why does Tarski conclude that a consistent, materially adequate truth predicate cannot be formulated within a *semantically closed* language (such as unrestricted natural language) without engendering the Liar Paradox?
+  2. Does Tarski's semantic conception commit one to a metaphysical correspondence theory of truth, or is it compatible with deflationary and coherence interpretations?
+  3. How do Soundness ($\Gamma \vdash \varphi \implies \Gamma \models \varphi$) and Completeness ($\Gamma \models \varphi \implies \Gamma \vdash \varphi$) bridge Gentzen's proof theory and Tarski's model theory?
+- **Formal Derivation & Computational Practicum ([`labs/05_tarski_models_z3.py`](labs/05_tarski_models_z3.py)):**
+  - Execute `python3 labs/05_tarski_models_z3.py` to employ **Z3** for finite Tarskian model synthesis—automatically constructing a three-element non-abelian monoid Cayley table $\mathcal{M}$ demonstrating semantically ($\text{Monoid} \not\models \forall x y, x \cdot y = y \cdot x$) that commutativity is independent of the monoid axioms.
+  - *Supplementary Lean formalization:* [`OptionalLean/Unit05_Tarski.lean`](OptionalLean/Unit05_Tarski.lean) (formalizing an inductive Hilbert calculus and proving semantic Soundness $\vdash \varphi \implies \models \varphi$).
 
 ---
 
-## Part II: Breaking the Classical Rules (Weeks 8–15)
+## Part II: Non-Classical & Constructive Logics (Weeks 8–15)
 
 ### Week 8 (Unit 06): Many-Valued Logic & Future Contingents — Aristotle & Łukasiewicz
 - **Primary Texts:**
   - Aristotle, *De Interpretatione*, Ch. 9 ("Tomorrow's Sea-Battle").
   - Jan Łukasiewicz, "On Three-Valued Logic" (1920) & "On Determinism" (1922/1946).
-- **Reading Notes:**
-  - Classical logic assumes **Bivalence** (every proposition is either $T$ or $F$). Aristotle worries: if "There will be a sea-battle tomorrow" is *already* true today, then tomorrow's battle is necessary—fatalism!
-  - Łukasiewicz invents a **third truth value** ($\frac{1}{2}$, *indeterminate / possible*) and defines the truth tables for $\mathbf{Ł}_3$ ($\neg, \land, \lor, \to$). Notice what happens to $P \lor \neg P$ when $P = \frac{1}{2}$!
-- **Seminar Questions:**
-  1. Does Aristotle himself reject Bivalence in *De Interpretatione* 9, or does he distinguish between $\Box(P \lor \neg P)$ and $\Box P \lor \Box \neg P$?
-  2. In Łukasiewicz's $\mathbf{Ł}_3$, why is $\frac{1}{2} \to \frac{1}{2}$ equal to $T$ ($1$), while $\frac{1}{2} \lor \neg \frac{1}{2}$ is only $\frac{1}{2}$?
-  3. Does a third truth value actually rescue human freedom, or does it just push determinism up to "it is determined that $P$ has value $\frac{1}{2}$"?
-- **Chalkboard & Computational Practicum ([`labs/06_lukasiewicz_three_valued.py`](labs/06_lukasiewicz_three_valued.py)):**
-  - Run `python3 labs/06_lukasiewicz_three_valued.py` to compare the $\{1, \frac{1}{2}, 0\}$ matrices of **Łukasiewicz $\mathbf{Ł}_3$** and **Kleene $\mathbf{K}_3$**, watching $P \lor \neg P$ drop to $\frac{1}{2}$ on tomorrow's sea-battle while $P \to_{\mathbf{Ł}} P$ stays $1$.
-  - *Optional Lean bonus:* [`OptionalLean/Unit06_Lukasiewicz.lean`](OptionalLean/Unit06_Lukasiewicz.lean).
+- **Theoretical Commentary:**
+  - Classical semantics presupposes **Bivalence**: every well-formed declarative sentence takes exactly one of two truth-values ($\{1, 0\}$). In *De Interpretatione* 9, Aristotle examines singular future contingent propositions ("There will be a sea-battle tomorrow"), questioning whether present determinate truth entails logical or causal fatalism.
+  - Motivated by indeterminism, Łukasiewicz introduces a **third truth-value** ($\frac{1}{2}$, representing objective indeterminacy or possibility) and defines truth-functional matrices for $\mathbf{Ł}_3$ over $\{1, \frac{1}{2}, 0\}$. Under these valuations, $P \to_{\mathbf{Ł}} P$ remains universally designated ($1$), whereas the Law of Excluded Middle ($P \lor \neg P$) evaluates to $\frac{1}{2}$ whenever $P = \frac{1}{2}$.
+- **Analytical Discussion Questions:**
+  1. Does Aristotle in *De Interpretatione* 9 abandon the Principle of Bivalence for future contingents, or does he preserve Excluded Middle $\Box(P \lor \neg P)$ while rejecting the modal distribution $\Box P \lor \Box \neg P$?
+  2. What algebraic and philosophical considerations lead Łukasiewicz to define $\frac{1}{2} \to_{\mathbf{Ł}} \frac{1}{2} = 1$ in $\mathbf{Ł}_3$, in contrast to Kleene's strong three-valued matrix $\mathbf{K}_3$ where $\neg \frac{1}{2} \lor \frac{1}{2} = \frac{1}{2}$?
+  3. Does introducing an indeterminate truth-value resolve the problem of logical fatalism, or does higher-order bivalence ("It is determinately true today that $P$ has value $\frac{1}{2}$") reintroduce an analogous difficulty?
+- **Formal Derivation & Computational Practicum ([`labs/06_lukasiewicz_three_valued.py`](labs/06_lukasiewicz_three_valued.py)):**
+  - Execute `python3 labs/06_lukasiewicz_three_valued.py` to compare the $\{1, \frac{1}{2}, 0\}$ valuation matrices of **Łukasiewicz $\mathbf{Ł}_3$** and **Kleene $\mathbf{K}_3$**, evaluating classical tautologies (Excluded Middle, Non-Contradiction, Self-Implication, and Double Negation) under indeterminate assignments.
+  - *Supplementary Lean formalization:* [`OptionalLean/Unit06_Lukasiewicz.lean`](OptionalLean/Unit06_Lukasiewicz.lean).
 
 ---
 
-### Weeks 9–10 (Unit 07): Intuitionistic / Constructive Logic — Brouwer & Heyting
+### Weeks 9–10 (Unit 07): Intuitionistic & Constructive Logic — Brouwer & Heyting
 - **Primary Texts:**
   - **Week 9:** L.E.J. Brouwer, "Intuitionism and Formalism" (1912/1913).
   - **Week 10:** Arend Heyting, *Intuitionism: An Introduction* (1956), Ch. I ("Disputation", pp. 1–12; *optional reference: Ch. VII on formal intuitionistic axioms*).
-- **Companion Manual:** *Theorem Proving in Lean 4*, Ch. 3 & 5 (constructive `Prop` vs. `Classical`).
-- **Reading Notes:**
-  - Brouwer argues that mathematics is a *mental construction*, not a game of marks on paper. Saying "there exists an $x$ with property $P$" is meaningless unless you can *construct* $x$.
-  - Therefore, **Excluded Middle** ($P \lor \neg P$) and **Double Negation Elimination** ($\neg\neg P \to P$) are rejected as general laws. Heyting's 1956 *Disputation* is a literal dialogue between *Class*, *Int*, *Form*, *Letter*, *Prag*, and *Sign*—ideal for a primary-source seminar.
-  - **The Lean 4 Click:** Lean's core logic *is* intuitionistic! You never get `P ∨ ¬P` or `¬¬P → P` unless you explicitly import `Classical.em` or `Classical.byContradiction`.
-- **Seminar Questions:**
-  1. Is intuitionism a restriction on *logic*, or a claim about what mathematical *objects* are?
-  2. Why can an intuitionist still prove $\neg\neg(P \lor \neg P)$ even though they refuse to assert $P \lor \neg P$?
-  3. In Heyting's *Disputation*, who gets the better of the argument between *Class* and *Int*?
-- **Chalkboard & Core Lean 4 Practicum ([`LogicTutorial/Lab02_BrouwerHeytingIntuitionism.lean`](LogicTutorial/Lab02_BrouwerHeytingIntuitionism.lean)):**
-  - **Core Lean Lab 02:** Experience why Lean's core kernel *is* constructive logic! Prove the intuitionistically valid De Morgan laws, $\neg\neg(P \lor \neg P)$, and triple-negation collapse ($\neg\neg\neg P \to \neg P$) **without** `Classical`, then prove constructively that `LEM` ($\forall A, A \lor \neg A$) and `DNE` ($\forall A, \neg\neg A \to A$) are equivalent.
+- **Reference Text:** *Theorem Proving in Lean 4*, Ch. 3 & 5 (constructive `Prop` versus classical axioms).
+- **Theoretical Commentary:**
+  - Brouwer contends that mathematical existence consists in mental construction rather than the formal consistency of axiomatic symbol systems. Under the **Brouwer–Heyting–Kolmogorov (BHK)** proof interpretation, asserting $\exists x \, P(x)$ requires providing an explicit witness $a$ together with a constructive proof of $P(a)$, and asserting $P \lor Q$ requires possessing either a proof of $P$ or a proof of $Q$.
+  - Consequently, **Excluded Middle** ($P \lor \neg P$) and **Double Negation Elimination** ($\neg\neg P \to P$) fail as universally valid principles, as one cannot constructively decide arbitrary open mathematical problems. Heyting's 1956 *Disputation* stages a philosophical symposium among six foundational viewpoints (*Class*, *Int*, *Form*, *Letter*, *Prag*, and *Sign*) articulating the debate over non-constructive existence proofs.
+  - **Type-Theoretic Realization in Lean 4:** Lean 4's foundational kernel implements intuitionistic dependent type theory. Neither `P ∨ ¬P` nor `¬¬P → P` is derivable in core Lean without explicitly invoking the axiom `Classical.choice` (via `Classical.em` or `Classical.byContradiction`).
+- **Analytical Discussion Questions:**
+  1. Should Brouwerian intuitionism be understood primarily as a revision of universal *logic*, or as an ontological thesis concerning the nature of *mathematical objects* from which logical restrictions follow secondarily?
+  2. Why is the doubly negated Law of Excluded Middle, $\neg\neg(P \lor \neg P)$, constructively provable in Heyting's calculus even though $P \lor \neg P$ itself is unprovable?
+  3. In Heyting's *Disputation*, what are the strongest rejoinders offered by the classical mathematician (*Class*) and formalist (*Form*) against the intuitionist (*Int*) critique of non-constructive existence theorems?
+- **Formal Derivation & Core Lean 4 Practicum II ([`LogicTutorial/Lab02_BrouwerHeytingIntuitionism.lean`](LogicTutorial/Lab02_BrouwerHeytingIntuitionism.lean)):**
+  - **Core Lean Lab 02:** Work strictly within Lean 4's constructive kernel (excluding `Classical`) to establish intuitionistically valid De Morgan equivalences, $\neg\neg(P \lor \neg P)$ (illustrating Glivenko's theorem), and triple-negation reduction ($\neg\neg\neg P \to \neg P$), concluding with a constructive proof that universal Excluded Middle ($\forall A, A \lor \neg A$) and universal Double Negation Elimination ($\forall A, \neg\neg A \to A$) are deductively equivalent.
 
 ---
 
-### Weeks 11–12 (Unit 08): Modal Logic & Possible Worlds — Lewis, Marcus, & Kripke
+### Weeks 11–12 (Unit 08): Modal Logic & Relational Semantics — Lewis, Marcus & Kripke
 - **Primary Texts:**
-  - **Week 11:** C.I. Lewis, *A Survey of Symbolic Logic* (1918), Ch. V, §I *(rest of Ch. V optional)* + Saul Kripke, "Semantical Considerations on Modal Logic" (1963), §§1–3.
-  - **Week 12:** Ruth Barcan Marcus, "Modalities and Intensional Languages" (1961), pp. 303–313 *(rest optional)* + Kripke (1963), §4.
-- **Reading Notes:**
-  - **Week 11:** Classical material implication ($P \to Q$) makes "If the moon is made of cheese, then $2+2=4$" true. Lewis introduces strict implication ($\Box(P \to Q)$). Kripke gives $\Box$ and $\Diamond$ a crystal-clear semantics: a triple $(W, R, V)$ of **possible worlds** $W$, an **accessibility relation** $R$, and a valuation $V$. Different properties of $R$ (reflexive, transitive, symmetric) correspond to different modal axioms ($\mathbf{T}, \mathbf{S4}, \mathbf{S5}$)!
-  - **Week 12:** Moving from *propositional* to *quantified* modal logic raises deep metaphysical puzzles: Does $\forall x \Box Fx \to \Box \forall x Fx$ (the Barcan Formula) hold? It holds with constant domains. Under standard varying-domain semantics it also holds when the domains decrease along accessibility arrows.
-- **Seminar Questions:**
-  1. Are Kripke's "possible worlds" real universes, useful mathematical fictions, or ways this world *could have been*?
-  2. Why does the axiom $\Box P \to P$ ($\mathbf{T}$) correspond to $R$ being reflexive, while $\Box P \to \Box\Box P$ ($\mathbf{4}$) corresponds to $R$ being transitive?
-  3. What metaphysical assumptions are hidden inside the Barcan Formula ($\forall x \Box Fx \to \Box \forall x Fx$)?
-- **Chalkboard & Computational Practicum ([`labs/08_kripke_possible_worlds.py`](labs/08_kripke_possible_worlds.py)):**
-  - Run `python3 labs/08_kripke_possible_worlds.py` to have **Z3** find small Kripke countermodels whenever $R$ lacks reflexivity (**T**), transitivity (**4**), or symmetry (**B**)—then draw those countermodels interactively in [Ross Kirsling's Modal Logic Playground](https://rkirsling.github.io/modallogic/).
-  - **Week 12 chalkboard:** Draw two worlds with one arrow from the first to the second. Give the second world one additional individual. Make F true of every individual from the first world at the second, and false of the newcomer. Evaluate both sides of the Barcan Formula at the first world.
-  - *Optional Lean bonus:* [`OptionalLean/Unit08_ModalLogic.lean`](OptionalLean/Unit08_ModalLogic.lean) (including the constant-domain Barcan Formula).
+  - **Week 11:** C.I. Lewis, *A Survey of Symbolic Logic* (1918), Ch. V, §I *(remainder of Ch. V optional)*; Saul Kripke, "Semantical Considerations on Modal Logic" (1963), §§1–3.
+  - **Week 12:** Ruth Barcan Marcus, "Modalities and Intensional Languages" (1961), pp. 303–313 *(remainder optional)*; Saul Kripke (1963), §4.
+- **Theoretical Commentary:**
+  - **Week 11:** Dissatisfied with the paradoxes of truth-functional material implication (where $\neg P \vdash P \to Q$ and $Q \vdash P \to Q$), C.I. Lewis introduces intensional systems of *strict implication* ($\Box(P \to Q)$). Four decades later, Kripke provides a unified model-theoretic semantics for modal operators via relational frames $(W, R, V)$ comprising a set of **possible worlds** $W$, a binary **accessibility relation** $R \subseteq W \times W$, and a world-indexed valuation $V$. Structural constraints on $R$—reflexivity, transitivity, symmetry, and Euclideanity—correspond systematically to distinct modal axiom schemata ($\mathbf{T}, \mathbf{4}, \mathbf{B}, \mathbf{5}$).
+  - **Week 12:** Extending modal operators to first-order quantification introduces foundational questions regarding *de re* modality, trans-world identity, and ontology: the **Barcan Formula** ($\forall x \Box Fx \to \Box \forall x Fx$) is valid on constant-domain Kripke frames—as well as on varying-domain frames whose domains are anti-monotonic (non-increasing) along accessibility relations—whereas Kripke (1963, §4) demonstrates how expanding domains along accessible worlds invalidate it.
+- **Analytical Discussion Questions:**
+  1. Do Kripke's possible worlds require ontological commitment (modal realism), or can relational frames be interpreted solely as algebraic or representational devices for analyzing counterfactual and alethic discourse?
+  2. Why does reflexivity of the accessibility relation $R$ correspond precisely to the validity of $\Box P \to P$ ($\mathbf{T}$), whereas transitivity of $R$ corresponds to $\Box P \to \Box\Box P$ ($\mathbf{4}$)?
+  3. What metaphysical commitments concerning contingent existence (actualism versus possibilism) are implicated in accepting or rejecting the Barcan Formula ($\forall x \Box Fx \to \Box \forall x Fx$)?
+- **Formal Derivation & Computational Practicum ([`labs/08_kripke_possible_worlds.py`](labs/08_kripke_possible_worlds.py)):**
+  - Execute `python3 labs/08_kripke_possible_worlds.py` to utilize **Z3** to search bounded finite frames for Kripke countermodels whenever $R$ lacks reflexivity (**T**), transitivity (**4**), or symmetry (**B**), and inspect those relational graphs interactively in [Ross Kirsling's Modal Logic Playground](https://rkirsling.github.io/modallogic/).
+  - **Week 12 formal countermodel derivation:** Construct a two-world frame $W = \{w_0, w_1\}$ with $R = \{(w_0, w_1)\}$ and strictly expanding domains $D(w_0) = \{a\} \subsetneq D(w_1) = \{a, b\}$, assigning $V(F, w_1) = \{a\}$ (so $F$ holds of $a$ at $w_1$ but fails of $b$ at $w_1$). Evaluate the antecedent and consequent of the Barcan Formula at $w_0$.
+  - *Supplementary Lean formalization:* [`OptionalLean/Unit08_ModalLogic.lean`](OptionalLean/Unit08_ModalLogic.lean) (formalizing modal correspondence theorems and the constant-domain Barcan Formula).
 
 ---
 
 ### Weeks 13–14 (Unit 09): Paraconsistent Logic & Dialetheism — Belnap & Priest
 - **Primary Texts:**
-  - **Week 13:** Nuel Belnap, "How a Computer Should Think" (1977) *(companion: "A Useful Four-Valued Logic", 1977)*.
+  - **Week 13:** Nuel Belnap, "How a Computer Should Think" (1977) *(formal companion: "A Useful Four-Valued Logic", 1977)*.
   - **Week 14:** Graham Priest, "The Logic of Paradox" (1979), §§I–IV *(optional: §§V–VI on quantifiers and metatheory)*.
-- **Reading Notes:**
-  - In classical (and intuitionistic!) logic, **Explosion** (*ex falso quodlibet*: $P \land \neg P \vdash Q$) holds: one contradiction infects the entire database and proves every sentence.
-  - **Belnap** asks: how should a computer reason when two sensors feed it contradictory data ($T$ and $F$)? He introduces four epistemic states: `None` (neither), `T`, `F`, and `Both` (told both).
-  - **Priest** goes further metaphysically: in **LP** (Logic of Paradox), a proposition can be *both true and false* (a *dialetheia*, such as the Liar sentence). Both systems drop Explosion; Priest also drops Modus Ponens for the material conditional!
-- **Seminar Questions:**
-  1. Belnap's `Both` is *epistemic* ("the database was told both $T$ and $F$"); Priest's `Both` is *ontological* ("some contradictions are actually true"). Can we keep the math while rejecting Priest's metaphysics?
-  2. If we drop Explosion ($P \land \neg P \vdash Q$), why do we also lose Disjunctive Syllogism ($P \lor Q, \neg P \vdash Q$)? Can we live without Disjunctive Syllogism?
-  3. Does Priest's **LP** actually solve the Liar Paradox, or does it just generate a "Revenge Liar" ("This sentence is *only* false")?
-- **Chalkboard & Computational Practicum ([`labs/09_belnap_paraconsistent_db.py`](labs/09_belnap_paraconsistent_db.py)):**
-  - Run `python3 labs/09_belnap_paraconsistent_db.py` to simulate Belnap's 1977 contradictory sensor database (`None`, `T`, `F`, `Both`), watching a classical engine suffer total Explosion while Belnap's $\mathbf{FDE}$ quarantines the contradiction—and showing why Disjunctive Syllogism fails on `Both`.
-  - **Week 14 chalkboard:** In LP let P be both true and false and Q false only. Check whether Disjunctive Syllogism preserves designated values.
-  - *Optional Lean bonus:* [`OptionalLean/Unit09_BelnapPriest.lean`](OptionalLean/Unit09_BelnapPriest.lean) (comparing Belnap $\mathbf{FDE}$ and Priest $\mathbf{LP}$).
+- **Theoretical Commentary:**
+  - Both classical and intuitionistic calculi validate the **Principle of Explosion** (*ex falso quodlibet*: $P, \neg P \vdash Q$), whereby a single local inconsistency trivializes the consequence relation by entailing every formula of the language.
+  - **Belnap** examines automated reasoning over large-scale information systems receiving uncoordinated reports from fallible sources. He formulates First-Degree Entailment ($\mathbf{FDE}$) over four epistemic values organized in truth and information bilattices: `None` (neither asserted nor denied), `T` (asserted only), `F` (denied only), and `Both` (overdetermined/contradictory input).
+  - **Priest** advances a stronger metaphysical thesis (*dialetheism*): in the three-valued **Logic of Paradox** ($\mathbf{LP}$), semantic paradoxes such as the Liar are analyzed as genuine *dialetheias*—propositions simultaneously true and false (taking designated value $\mathbf{B}$). Both $\mathbf{FDE}$ and $\mathbf{LP}$ invalidate Explosion, and consequently invalidate Disjunctive Syllogism ($P \lor Q, \neg P \vdash Q$) and Modus Ponens for the material conditional ($\neg P \lor Q$).
+- **Analytical Discussion Questions:**
+  1. Belnap interprets `Both` *epistemically* (conflicting reports within an information state), whereas Priest interprets $\mathbf{B}$ *alethically/ontologically* (true contradictions). To what extent does formal paraconsistency remain neutral with respect to dialetheist metaphysics?
+  2. As C.I. Lewis demonstrated, Explosion follows directly from Disjunction Introduction and Disjunctive Syllogism. What are the proof-theoretic consequences for ordinary mathematical and scientific reasoning if Disjunctive Syllogism ($P \lor Q, \neg P \vdash Q$) fails in the presence of inconsistent premises?
+  3. Does Priest's $\mathbf{LP}$ provide a stable resolution of semantic antinomies, or do strengthened "revenge" constructions ("This sentence is *exclusively* false") reinstate the paradox at the metalinguistic level?
+- **Formal Derivation & Computational Practicum ([`labs/09_belnap_paraconsistent_db.py`](labs/09_belnap_paraconsistent_db.py)):**
+  - Execute `python3 labs/09_belnap_paraconsistent_db.py` to model Belnap's four-valued epistemic database (`None`, `T`, `F`, `Both`), contrasting classical deductive trivialization under conflicting sensor assertions against localized inconsistency containment in $\mathbf{FDE}$ and verifying the countermodel to Disjunctive Syllogism.
+  - **Week 14 formal matrix verification:** In Priest's $\mathbf{LP}$, assign $v(P) = \mathbf{B}$ (both true and false) and $v(Q) = \mathbf{F}$ (exclusively false), and verify whether Disjunctive Syllogism ($P \lor Q, \neg P \vdash Q$) preserves designated truth-values ($\{\mathbf{T}, \mathbf{B}\}$).
+  - *Supplementary Lean formalization:* [`OptionalLean/Unit09_BelnapPriest.lean`](OptionalLean/Unit09_BelnapPriest.lean) (formalizing Belnap $\mathbf{FDE}$ and Priest $\mathbf{LP}$, contrasting the failure of Excluded Middle in $\mathbf{FDE}$ with its validity in $\mathbf{LP}$).
 
 ---
 
-### Week 15 (Unit 10): Capstone — Proofs Are Programs
-- **Primary Text:** Philip Wadler, "Propositions as Types" (2015). *(Optional deeper reading: Per Martin-Löf, "On the Meanings of the Logical Constants and the Justifications of the Logical Laws", 1983.)*
-- **Companion Manual:** *Theorem Proving in Lean 4*, Ch. 2 & 3 (dependent type theory & proof terms).
-- **Reading Notes:**
-  - Wadler tells the astonishing story of how two completely independent traditions—**Gentzen's** natural deduction (1934) and **Church's** lambda calculus (1932/1936)—turned out to be the *exact same mathematical object* (the **Curry-Howard correspondence**):
-    - Proposition $A \to B$ $\iff$ Function type `A → B`
-    - Proposition $A \land B$ $\iff$ Product / Pair type `A × B`
-    - Proposition $A \lor B$ $\iff$ Sum / Either type `A ⊕ B`
-    - Truth $\top$ $\iff$ Unit type `Unit`
-    - Falsity $\bot$ $\iff$ Empty type `Empty`
-    - A **proof** of $A$ $\iff$ A **program** of type $A$!
-- **Seminar Questions:**
-  1. Wadler calls Curry-Howard a *discovery*, not an *invention* (like a universal law of nature). Do you buy that?
-  2. If proofs are programs, what *program* corresponds to `Classical.em` (Excluded Middle) or `byContradiction`?
-  3. Looking back over 15 weeks: did formalizing philosophy in Lean 4 clarify the philosophical arguments, or did it leave something essential behind?
-- **Chalkboard & Core Lean 4 Practicum ([`LogicTutorial/Lab03_CurryHowardProofsAsPrograms.lean`](LogicTutorial/Lab03_CurryHowardProofsAsPrograms.lean)):**
-  - **Core Lean Lab 03:** Write side-by-side **tactic proofs** (`intro`, `apply`, `constructor`, `cases`) and **raw lambda-calculus programs** (`fun x => ...`, `Prod`, `Sum`, `Empty.elim`)—revisiting currying from the Gentzen lab as a tactic proof, a proof term, and an executable function.
+### Week 15 (Unit 10): Capstone — Propositions as Types & the Curry–Howard Correspondence
+- **Primary Text:** Philip Wadler, "Propositions as Types" (2015). *(Supplementary monograph: Per Martin-Löf, "On the Meanings of the Logical Constants and the Justifications of the Logical Laws", 1983 Siena Lectures.)*
+- **Reference Text:** *Theorem Proving in Lean 4*, Ch. 2 & 3 (dependent type theory and proof terms).
+- **Theoretical Commentary:**
+  - Wadler traces the historical convergence of two independently developed foundational paradigms—**Gentzen's** natural deduction (1934) and **Church's** typed $\lambda$-calculus (1932/1940)—which Curry (1934), Howard (1969), and Martin-Löf (1971–1984) established to be **isomorphic** (the **Curry–Howard correspondence**):
+    - Implication $A \to B$ $\iff$ Function type `A → B`
+    - Conjunction $A \land B$ $\iff$ Cartesian product type `A × B`
+    - Disjunction $A \lor B$ $\iff$ Disjoint sum (coproduct) type `A ⊕ B`
+    - Universal quantification $\forall x : \alpha, B(x)$ $\iff$ Dependent $\Pi$-type `(x : α) → B x`
+    - Existential quantification $\exists x : \alpha, B(x)$ $\iff$ Dependent $\Sigma$-type `(x : α) × B x`
+    - Falsity $\bot$ $\iff$ Uninhabited empty type `Empty`
+    - Proof normalization (Gentzen cut/detour elimination) $\iff$ Program evaluation ($\beta$-reduction)
+- **Analytical Discussion Questions:**
+  1. Wadler argues that the exact structural isomorphism between natural deduction and typed $\lambda$-calculus indicates that the Curry–Howard correspondence is an objective mathematical *discovery* rather than an arbitrary engineering *convention*. How strong is his philosophical case against formalism and conventionalism?
+  2. Under the propositions-as-types interpretation, constructive proofs correspond directly to terminating functional programs, whereas classical axioms (`Classical.em`, Peirce's Law) correspond in programming languages to control operators such as `call/cc` (first-class continuations). What light does this computational interpretation shed on the classical–constructivist debate?
+  3. Retrospectively across the fifteen units, how does machine-checked formalization transform philosophical analysis—both in exposing tacit assumptions and in delineating aspects of meaning that resist formal encoding?
+- **Formal Derivation & Core Lean 4 Practicum III ([`LogicTutorial/Lab03_CurryHowardProofsAsPrograms.lean`](LogicTutorial/Lab03_CurryHowardProofsAsPrograms.lean)):**
+  - **Core Lean Lab 03:** Formulate parallel derivations as **high-level tactic scripts** (`intro`, `apply`, `constructor`, `cases`) and **explicit typed $\lambda$-calculus terms** (`fun x => ...`, `Prod`, `Sum`, `Empty.elim`)—revisiting currying from the Week 6 Gentzen natural-deduction practicum simultaneously as a tactic derivation, a propositional proof term, and an executable functional program.

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Unit 06 (Week 8): Aristotle's Sea-Battle & Łukasiewicz's Three-Valued Logic (Ł3)
+Unit 06 (Week 8): Future Contingents & Łukasiewicz's Three-Valued Matrix Logic (Ł3)
 Primary Texts: Aristotle, De Interpretatione Ch. 9; Jan Łukasiewicz (1920 / 1922)
 
-Compares three truth values {1 (True), 1/2 (Indeterminate), 0 (False)} across:
+Compares three-valued semantic valuations {1 (True), 1/2 (Indeterminate), 0 (False)} across:
   - Łukasiewicz's Ł3 (where 1/2 -> 1/2 = 1)
-  - Kleene's strong K3 (where 1/2 -> 1/2 = 1/2, defined as ~p v q)
+  - Kleene's strong three-valued matrix K3 (where 1/2 -> 1/2 = 1/2, defined as ~p v q)
 
-Shows visually what happens to Excluded Middle, Non-Contradiction, and Self-Implication
-when p = "There will be a sea-battle tomorrow" = 1/2!
+Evaluates the behavior of Excluded Middle, Non-Contradiction, Self-Implication, and
+Double Negation under indeterminate assignments (p = 1/2).
 """
 
 from fractions import Fraction
@@ -53,7 +53,7 @@ def main() -> None:
     print_matrix("Łukasiewicz Implication (p →_Ł q = min(1, 1 - p + q)):", l_imp)
     print_matrix("Kleene Material Implication (¬p ∨ q):", k3_imp)
 
-    print("\n=== Testing Classical Tautologies on Tomorrow's Sea-Battle (p = 1/2) ===")
+    print("\n=== Evaluating Classical Principles Under Indeterminacy (p = 1/2) ===")
     laws = [
         ("Excluded Middle:       p ∨ ¬p",       lambda p: l_or(p, l_neg(p))),
         ("Non-Contradiction:    ¬(p ∧ ¬p)",     lambda p: l_neg(l_and(p, l_neg(p)))),
@@ -65,14 +65,13 @@ def main() -> None:
     for name, fn in laws:
         vals_str = ", ".join(f"{LABELS[v].strip()}->{LABELS[fn(v)].strip()}" for v in VALS)
         valid = all(fn(v) == 1 for v in VALS)
-        status = "VALID (=1 everywhere)" if valid else "FAILS at 1/2!"
+        status = "DESIGNATED (=1 universally)" if valid else "UNDESIGNATED at p = 1/2"
         print(f"  {name:35s} [{vals_str}]  -> {status}")
 
-    print("\nSeminar Takeaway:")
-    print("  In Ł3, 'Either there will be a sea-battle tomorrow or there won't' (p ∨ ¬p)")
-    print("  has value 1/2 today—avoiding Łukasiewicz's worry about fatalism—while")
-    print("  'If there is a sea-battle tomorrow, there is a sea-battle tomorrow' (p → p)")
-    print("  remains strictly True (1)!")
+    print("\nTheoretical Observation:")
+    print("  In Ł3, Excluded Middle (p ∨ ¬p) takes value 1/2 for indeterminate future")
+    print("  contingents—addressing Łukasiewicz's critique of logical fatalism—whereas")
+    print("  reflexive implication (p →_Ł p) remains universally designated (1).")
 
 
 if __name__ == "__main__":

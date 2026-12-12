@@ -66,7 +66,7 @@ theorem axiom_B_of_symm
   sorry
 
 /-- Exercise 8.5: **Barcan Formula** (`∀ x, □(P x) → □(∀ x, P x)`) in constant-domain
-    quantified modal logic. Notice how cleanly it holds when all worlds share domain `α`! -/
+    quantified modal logic, valid whenever all worlds share a fixed individual domain `α`. -/
 theorem barcan_constant_domain {α : Type} (P : α → ModalProp F) (w : F.World) :
     (∀ x : α, Box (P x) w) → Box (fun v => ∀ x : α, P x v) w := by
   sorry

@@ -55,7 +55,7 @@ def limp : L3 → L3 → L3
 theorem lem_fails_at_U : lor .U (lneg .U) ≠ .T := by
   decide
 
-/-- Worked Example: Self-implication (`P → P`) still holds for all `P : L3`! -/
+/-- Worked Example: Reflexive implication (`P → P`) remains valid across all `P : L3`. -/
 theorem self_imp_valid (p : L3) : limp p p = .T := by
   cases p <;> rfl
 

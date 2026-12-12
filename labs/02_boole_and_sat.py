@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Unit 02 (Week 2): From George Boole's Algebra (1854) to Modern CDCL SAT Solving
-Primary Text: George Boole, An Investigation of the Laws of Thought (1854), Ch. I-III
+Unit 02 (Week 2): George Boole's Class Algebra (1854) and CDCL SAT Resolution
+Primary Text: George Boole, An Investigation of the Laws of Thought (1854), Ch. II-III
 
-1. Verifies Boole's idempotence law (x^2 = x) and non-contradiction x(1 - x) = 0.
-2. Encodes a Boolean class-elimination puzzle into DIMACS CNF and solves it
-   using Fedora's `/usr/bin/cadical` SAT solver (or a built-in pure-Python DPLL
-   fallback if CaDiCaL is not installed).
+1. Verifies Boole's idempotence axiom (x^2 = x) and non-contradiction identity x(1 - x) = 0.
+2. Encodes a Boolean class-elimination inference into DIMACS CNF and resolves it
+   via the CaDiCaL CDCL SAT solver (with a self-contained pure-Python DPLL procedure
+   when CaDiCaL is unavailable).
 """
 
 import shutil
@@ -15,15 +15,16 @@ import tempfile
 
 
 def verify_boole_laws() -> None:
-    print("=== Part 1: Boole's Fundamental Law of Thought (x^2 = x) ===")
-    print("Checking which integers x in {-3..3} satisfy x * x == x:")
+    print("=== Part 1: Boole's Idempotence Axiom (x^2 = x) ===")
+    print("Evaluating integer roots x in {-3..3} satisfying x * x == x:")
     roots = [x for x in range(-3, 4) if x * x == x]
-    print(f"  Solutions to x^2 = x: {roots}")
-    print("  Boole's insight: Algebra restricted to idempotent symbols IS logic!\n")
+    print(f"  Idempotent roots of x^2 = x: {roots}")
+    print("  Theoretical significance: Quantitative algebra restricted to idempotent")
+    print("  elective operators yields the two-valued Boolean algebra {0, 1}.\n")
 
 
 def dpll_fallback(clauses: list[list[int]], assignment: dict[int, bool]) -> dict[int, bool] | None:
-    """Tiny pure-Python SAT solver if /usr/bin/cadical is absent."""
+    """Self-contained pure-Python DPLL decision procedure when cadical is absent."""
     simplified = []
     for cl in clauses:
         if any((lit > 0 and assignment.get(abs(lit)) is True) or
@@ -71,9 +72,9 @@ def solve_cnf(num_vars: int, clauses: list[list[int]]) -> tuple[str, dict[int, b
 def main() -> None:
     verify_boole_laws()
 
-    print("=== Part 2: Boole-Style Class Elimination via Modern SAT (CaDiCaL) ===")
-    print("Variables: 1 = Philosopher, 2 = Mathematician, 3 = Musician, 4 = Logician")
-    print("Premises:")
+    print("=== Part 2: Boolean Class Elimination via CDCL SAT (CaDiCaL) ===")
+    print("Propositional Variables: 1 = Philosopher, 2 = Mathematician, 3 = Musician, 4 = Logician")
+    print("Axiomatic Premises (in clausal form):")
     print("  (1) Every Logician is a Philosopher or a Musician:      ~4 v 1 v 3")
     print("  (2) Every Philosopher is a Mathematician:               ~1 v 2")
     print("  (3) Every Logician who is a Musician is a Mathematician: ~4 v ~3 v 2")
@@ -83,17 +84,17 @@ def main() -> None:
         [-4, -3, 2],
     ]
 
-    # Query: Can someone be a Logician (4) and NOT a Mathematician (-2)?
+    # Refutation query: Can an individual be a Logician (4) and not a Mathematician (-2)?
     refutation_clauses = base_clauses + [[4], [-2]]
     engine, model = solve_cnf(4, refutation_clauses)
-    print(f"\nTesting counterexample (Logician & ~Mathematician) -> {engine}")
+    print(f"\nRefutation test (Logician & ~Mathematician) -> {engine}")
     if model is None:
-        print("  UNSAT! Therefore 'Every Logician is a Mathematician' follows necessarily.")
+        print("  UNSATISFIABLE: 'Every Logician is a Mathematician' is deductively entailed.")
 
-    # Satisfiable witness for premises + Logician
+    # Satisfiable witness for premises conjoined with Logician
     engine2, witness = solve_cnf(4, base_clauses + [[4]])
-    print(f"\nFinding a satisfying assignment with Logician=True -> {engine2}")
-    print(f"  Model: {witness}")
+    print(f"\nComputing satisfying valuation with Logician=True -> {engine2}")
+    print(f"  Satisfying assignment: {witness}")
 
 
 if __name__ == "__main__":

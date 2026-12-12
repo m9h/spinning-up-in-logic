@@ -57,18 +57,18 @@ def bOr : Belnap4 → Belnap4 → Belnap4
   | .Both, .None => .T
   | .None, .Both => .T
 
-/-- Worked Example: **Explosion fails** in Belnap4!
-    When `p = .Both` and `q = .F`, `p ∧ ¬p` is designated, yet `q` is NOT. -/
+/-- Worked Example: **Failure of Explosion** in Belnap4.
+    Under `p = .Both` and `q = .F`, `p ∧ ¬p` is designated whereas `q` is undesignated. -/
 theorem belnap_explosion_fails :
     ∃ p q : Belnap4, bDesignated (bAnd p (bNeg p)) = true ∧ bDesignated q = false := by
   exact ⟨.Both, .F, rfl, rfl⟩
 
-/-- Exercise 9.1: Excluded Middle ALSO fails in Belnap4 (at `p = .None`). -/
+/-- Exercise 9.1: Failure of Excluded Middle in Belnap4 (at `p = .None`). -/
 theorem belnap_lem_fails :
     ∃ p : Belnap4, bDesignated (bOr p (bNeg p)) = false := by
   sorry
 
-/-- Exercise 9.2: Disjunctive Syllogism (`p ∨ q, ¬p ⊢ q`) fails in Belnap4! -/
+/-- Exercise 9.2: Invalidity of Disjunctive Syllogism (`p ∨ q, ¬p ⊢ q`) in Belnap4. -/
 theorem belnap_disjunctive_syllogism_fails :
     ∃ p q : Belnap4,
       bDesignated (bOr p q) = true ∧
@@ -111,7 +111,7 @@ def lpAnd : LP → LP → LP
   | _, .B => .B
   | .T, .T => .T
 
-/-- Exercise 9.3: Unlike Belnap4, Excluded Middle (`p ∨ ¬p`) IS valid in Priest's LP! -/
+/-- Exercise 9.3: In contrast to Belnap4, Excluded Middle (`p ∨ ¬p`) holds universally in Priest's LP. -/
 theorem lp_lem_valid (p : LP) : lpDesignated (lpOr p (lpNeg p)) = true := by
   sorry
 

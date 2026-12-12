@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Unit 01 (Week 1): Aristotle's Syllogistic vs. Modern Empty-Set Semantics
+Unit 01 (Week 1): Aristotelian Categorical Syllogistic vs. Modern Empty-Domain Semantics
 Primary Texts: Aristotle, Prior Analytics I.1-6; Sextus Empiricus, Outlines II.134-167
 
-Exhaustively checks all 256 categorical syllogistic moods (4^3 x 4 figures)
-over all subset assignments of a 3-element domain {0, 1, 2}.
-Reveals:
-  1. The 15 moods unconditionally valid in modern predicate logic.
-  2. The 9 additional moods (Barbari, Darapti, Celaront, ...) valid ONLY when
-     all three terms (S, M, P) are non-empty ("existential import" in Aristotle).
+Exhaustively evaluates all 256 categorical syllogistic moods (4^3 x 4 figures)
+across all subset interpretations over a three-element domain {0, 1, 2}.
+Demonstrates:
+  1. The 15 moods valid when empty term extensions are permitted (modern predicate logic).
+  2. The 9 additional existential-import moods (Barbari, Darapti, Celaront, etc.)
+     valid strictly when all term extensions (S, M, P) are presupposed non-empty.
 """
 
 import itertools
@@ -91,21 +91,22 @@ def main() -> None:
             elif v_ari:
                 aristotelian_only.append(key)
 
-    print("=== Unit 01: Exhaustive Check of All 256 Categorical Syllogisms ===\n")
-    print(f"1. Valid with empty terms allowed: {len(modern_valid)} moods")
+    print("=== Unit 01: Exhaustive Evaluation of All 256 Categorical Syllogistic Moods ===\n")
+    print(f"1. Valid with empty term extensions permitted: {len(modern_valid)} moods")
     for maj, min_, conc, fig in modern_valid:
         name = TRADITIONAL_NAMES.get((maj, min_, conc, fig), "")
         print(f"   {maj}{min_}{conc}-{fig}  ({name})")
 
-    print(f"\n2. Additional valid moods when all terms are nonempty (S, M, P non-empty): {len(aristotelian_only)} moods")
+    print(f"\n2. Additional valid moods under non-empty term extensions (S, M, P non-empty): {len(aristotelian_only)} moods")
     for maj, min_, conc, fig in aristotelian_only:
         name = TRADITIONAL_NAMES.get((maj, min_, conc, fig), "")
         print(f"   {maj}{min_}{conc}-{fig}  ({name})")
 
-    print("\nSeminar Takeaway:")
-    print("  Why did 'Darapti' (All M are P; All M are S |- Some S are P) hold with nonempty terms")
-    print("  yet fail when empty terms are allowed? Because in modern logic 'All unicorns")
-    print("  are horses' is vacuously true when M = empty set!")
+    print("\nTheoretical Observation:")
+    print("  'Darapti' (All M are P; All M are S |- Some S are P) holds under non-empty")
+    print("  term extensions, yet fails when empty extensions are permitted: in contemporary")
+    print("  predicate logic, universal premises (∀x(Mx → Px)) are vacuously satisfied")
+    print("  whenever M denotes the empty set.")
 
 
 if __name__ == "__main__":

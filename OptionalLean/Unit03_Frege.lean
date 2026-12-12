@@ -25,9 +25,9 @@ theorem exists_forall_implies_forall_exists
     intro x
     exact ⟨y, hy x⟩
 
-/-- Exercise 3.1: The converse fails in general!
-    Show a concrete counterexample on `Bool`:
-    `∀ x, ∃ y, x = y` is true, while `∃ y, ∀ x, x = y` is false. -/
+/-- Exercise 3.1: Failure of the converse quantifier alternation.
+    Establish a finite counterexample over `Bool`:
+    `∀ x, ∃ y, x = y` holds, whereas `∃ y, ∀ x, x = y` is refutable. -/
 theorem quantifier_swap_counterexample :
     (∀ x : Bool, ∃ y : Bool, x = y) ∧ ¬ (∃ y : Bool, ∀ x : Bool, x = y) := by
   sorry
@@ -53,7 +53,7 @@ section IdentityAndSense
 
 /-- Worked Example: Leibniz's Law / Substitutivity of Identicals.
     If `a = b` and `P a`, then `P b`.
-    (In "On Sense and Reference", Frege notes this fails in oblique/intensional contexts!) -/
+    (In "On Sense and Reference", Frege analyzes why substitutivity fails in intensional contexts.) -/
 theorem leibniz_subst {α : Type} (P : α → Prop) {a b : α}
     (hab : a = b) (ha : P a) : P b := by
   rw [← hab]

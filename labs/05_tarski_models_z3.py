@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-Unit 05 (Week 7): Alfred Tarski — Models, Satisfaction, and Countermodels in Z3
-Primary Text: Alfred Tarski, "The Semantic Conception of Truth" (1944)
+Unit 05 (Week 7): Tarskian Semantics — Model Theory, Satisfaction & Countermodels in Z3
+Primary Text: Alfred Tarski, "The Semantic Conception of Truth and the Foundations of Semantics" (1944)
 
-Tarski separates syntactic provability (Gamma |- phi) from semantic entailment
-(Gamma |= phi: every model M of Gamma is a model of phi).
-By Gödel's Completeness Theorem for First-Order Logic, if Gamma does NOT prove phi,
-there is a countermodel M where Gamma holds and phi fails!
+Tarski distinguishes syntactic derivability (Gamma |- phi) from semantic consequence
+(Gamma |= phi: every structure M satisfying Gamma also satisfies phi).
+By Soundness and Completeness of First-Order Logic, demonstrating semantic independence
+(Gamma |=/= phi) suffices to establish syntactic unprovability (Gamma |-/ phi) via
+construction of a countermodel M in which Gamma holds and phi fails.
 
-Here Z3 acts as a Tarskian model synthesizer on finite universes.
+This module utilizes Z3 to synthesize finite Tarskian countermodels.
 """
 
 import z3
@@ -45,7 +46,7 @@ def demo_non_abelian_countermodel() -> None:
                 xv, yv, zv = z3.IntVal(x), z3.IntVal(y), z3.IntVal(z)
                 s.add(op(op(xv, yv), zv) == op(xv, op(yv, zv)))
 
-    # Negation of commutativity: some pair doesn't commute!
+    # Negation of commutativity: existence of non-commuting elements
     a, b = z3.Ints("a b")
     s.add(z3.Or([a == z3.IntVal(x) for x in elems]))
     s.add(z3.Or([b == z3.IntVal(x) for x in elems]))
@@ -53,24 +54,24 @@ def demo_non_abelian_countermodel() -> None:
 
     if s.check() == z3.sat:
         m = s.model()
-        print("  -> Z3 synthesized a 3-element Tarskian countermodel M:")
+        print("  -> Z3 synthesized a three-element Tarskian countermodel M:")
         print("     op | 0  1  2")
         print("     ---+--------")
         for x in elems:
             row = [str(m.evaluate(op(z3.IntVal(x), z3.IntVal(y)))) for y in elems]
             print(f"      {x} | " + "  ".join(row))
-        print(f"     Witness: a = {m[a]}, b = {m[b]} -> op(a,b)={m.evaluate(op(m[a], m[b]))} != op(b,a)={m.evaluate(op(m[b], m[a]))}")
-        print("  Conclusion: Monoid |=\\= Commutativity, so NO Gentzen proof can ever exist!")
+        print(f"     Non-commuting witness: a = {m[a]}, b = {m[b]} -> op(a,b)={m.evaluate(op(m[a], m[b]))} != op(b,a)={m.evaluate(op(m[b], m[a]))}")
+        print("  Metatheoretic conclusion: Monoid |=/= Commutativity; by Soundness, commutativity is unprovable from the monoid axioms.")
 
 
 def demo_object_vs_metalanguage() -> None:
-    print("\n=== 2. Tarski's Convention T & Why Metalanguage != Object Language ===")
+    print("\n=== 2. Tarski's Convention T & the Object-Language / Metalanguage Hierarchy ===")
     print('  Convention T:  "Snow is white" is true  <->  snow is white.')
-    print("  Notice how Python/Z3 mirrors Tarski's hierarchy:")
-    print("    - Object language: Z3 AST expressions (`op(a, b) == op(b, a)`)")
-    print("    - Metalanguage:    Python + `m.evaluate(...)` assigning True/False in model M")
-    print("  Because `m.evaluate` lives in Python (metalanguage), the object language")
-    print("  cannot refer to its own truth predicate—blocking the Liar Paradox!")
+    print("  Structural correspondence in Python/Z3:")
+    print("    - Object language: Uninterpreted Z3 AST formulas (`op(a, b) == op(b, a)`)")
+    print("    - Metalanguage:    Python semantic evaluation (`m.evaluate(...)`) over structure M")
+    print("  Stratifying `m.evaluate` within the metalanguage prevents semantic closure in the")
+    print("  object language, thereby precluding self-referential antinomies such as the Liar.")
 
 
 if __name__ == "__main__":

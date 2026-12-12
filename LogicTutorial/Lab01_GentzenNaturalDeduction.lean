@@ -1,44 +1,45 @@
 /-!
-# Core Lean Lab 01 (Week 6): Intro to Lean 4 via Gentzen's Natural Deduction
+# Core Lean Lab 01 (Week 6): Gentzen's Natural Deduction in Lean 4
 
 Primary text:
 - Gerhard Gentzen, "Investigations into Logical Deduction" (1934), §§I–II
 
-Welcome to Lean 4! We deliberately waited until **Week 6** to open Lean because
-Lean's tactic mode IS Gerhard Gentzen's 1934 Natural Deduction (`NJ` and `NK`).
+Interactive formalization in Lean 4 commences in **Week 6**, where Lean's tactic calculus
+directly instantiates Gerhard Gentzen's 1934 systems of Natural Deduction (`NJ` and `NK`).
 
-## How to Read the Lean Infoview (or `live.lean-lang.org`)
-When you place your cursor inside a `by ...` block, Lean displays a **proof state**:
+## Structure of the Lean Proof State (Infoview or `live.lean-lang.org`)
+Within a `by ...` tactic block, Lean displays a sequent-style proof state:
 ```
 P Q : Prop
 hp : P
 hq : Q
 ⊢ P ∧ Q
 ```
-- Everything **above** `⊢` is your current list of open assumptions (Gentzen's leaves).
-- Everything **below** `⊢` is the goal you still need to prove.
+- Declarations **above** `⊢` represent active hypotheses (undischarged assumptions in Gentzen's derivation tree).
+- The formula **below** `⊢` represents the current consequent (goal) to be established.
 
-## Gentzen-to-Lean Rosetta Stone
-| Connective | Gentzen Introduction (build goal) | Gentzen Elimination (use hypothesis `h`) |
-| :---       | :---                              | :---                                     |
-| `P → Q`    | `intro hp`                        | `apply h` or `exact h hp`                |
-| `P ∧ Q`    | `constructor`                     | `cases h with \| intro hp hq => ...`     |
-| `P ∨ Q`    | `left` (`Or.inl`) / `right`       | `cases h with \| inl hp => \| inr hq =>` |
-| `¬ P`      | `intro hp` (`¬P` means `P → False`)| `exact h hp`                             |
-| `False`    | *(no introduction rule!)*         | `exfalso` (*ex falso quodlibet*)         |
-| Classical  | `apply Classical.byContradiction` | *(Gentzen's `NK` = `NJ` + RAA / LEM)*    |
+## Correspondence Between Gentzen's Rules and Lean 4 Tactics
+| Connective | Gentzen Introduction (construct goal) | Gentzen Elimination (apply hypothesis `h`) |
+| :---       | :---                                  | :---                                       |
+| `P → Q`    | `intro hp`                            | `apply h` or `exact h hp`                  |
+| `P ∧ Q`    | `constructor`                         | `cases h with \| intro hp hq => ...`       |
+| `P ∨ Q`    | `left` (`Or.inl`) / `right`           | `cases h with \| inl hp => \| inr hq =>`   |
+| `¬ P`      | `intro hp` (`¬P` abbreviates `P → False`)| `exact h hp`                            |
+| `False`    | *(no introduction rule)*              | `exfalso` (*ex falso quodlibet*)           |
+| Classical  | `apply Classical.byContradiction`     | *(Gentzen's `NK` = `NJ` + RAA / LEM)*      |
 
-Warmup tip: before writing text tactics, play 10 minutes of Joachim Breitner's
-visual Gentzen blocks at https://incredible.pm/ — then come back here!
+Preliminary visual derivation environment: Joachim Breitner's *The Incredible Proof Machine*
+(https://incredible.pm/) provides a graph-based representation of Gentzen's introduction and elimination rules.
 -/
 
 namespace Lab01
 
 variable (P Q R : Prop)
 
-/-- Worked Example 1: `→`-Introduction (`intro`) and exact match (`exact`).
-    In Frege/Russell's axiomatic systems, `P → P` took 5 clever substitutions.
-    In Gentzen's Natural Deduction, you assume `P` and hand it right back. -/
+/-- Worked Example 1: `→`-Introduction (`intro`) and hypothesis discharge (`exact`).
+    Whereas Hilbert-style axiomatic calculi (Frege, Russell) require multiple axiom
+    instantiations to derive `P → P`, Gentzen's Natural Deduction introduces `P` as a
+    temporary assumption and discharges it directly. -/
 theorem imp_self : P → P := by
   intro hp
   exact hp
@@ -81,7 +82,7 @@ theorem exfalso_nd : P → ¬ P → Q := by
 theorem contraposition_classical : (¬ Q → ¬ P) → (P → Q) := by
   sorry
 
-/-- Exercise 1.6: Peirce's Law (provable in classical `NK`, impossible in constructive `NJ`!). -/
+/-- Exercise 1.6: Peirce's Law (derivable in classical `NK`, unprovable in intuitionistic `NJ`). -/
 theorem peirce_law : ((P → Q) → P) → P := by
   sorry
 
